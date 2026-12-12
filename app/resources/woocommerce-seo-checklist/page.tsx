@@ -98,7 +98,7 @@ export default function WooChecklistPage() {
             </Link>{" "}
             (recovered after a de-indexing event). Tick what is true today; progress is saved in this browser. Checking
             titles? Use the{" "}
-            <Link href="/tools/serp-simulator" className={link}>
+            <Link href="/resources/solution/serp-simulator" className={link}>
               SERP simulator
             </Link>
 

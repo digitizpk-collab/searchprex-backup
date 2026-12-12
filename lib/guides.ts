@@ -48,11 +48,11 @@ export const GBP_CHECKLIST_GUIDE: Guide = {
 };
 
 // Figures match the SMK Store and Michigan Sports & Outdoor case studies and
-// the screenshots embedded in the PDF (app/guides/ecommerce-indexing-playbook.pdf).
+// the screenshots embedded in the PDF (app/guides/ecommerce-indexing-playbook).
 export const ECOMMERCE_PLAYBOOK_GUIDE: Guide = {
   id: "ecommerce-playbook",
   title: "The 35,000-product indexing playbook",
-  href: "/guides/ecommerce-indexing-playbook.pdf",
+  href: "/guides/ecommerce-indexing-playbook",
   fileName: "ecommerce-indexing-playbook.pdf",
   points: [
     "The 8 steps in order, from Search Console diagnosis to batch resubmission",

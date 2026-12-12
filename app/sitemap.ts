@@ -158,7 +158,7 @@ function absolute(path: string): string {
  * then told to ignore, and shows up in Search Console as "Alternate page with
  * proper canonical tag".
  *
- *   /nicheseopro       308s to /tools/keyword-research (next.config redirect)
+ *   /nicheseopro       308s to /resources/solution/keyword-research (next.config redirect)
  *   /all-case-studies  308s to /case-studies (next.config redirect)
  *   /action-plan       declares canonical /free-audit (app/action-plan/page.tsx)
  *

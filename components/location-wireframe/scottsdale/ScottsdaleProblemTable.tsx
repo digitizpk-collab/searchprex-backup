@@ -91,7 +91,7 @@ export default function ScottsdaleProblemTable() {
             Want to see exactly where your Scottsdale website is losing cases to Phoenix competitors?
           </p>
           <Link
-            href="/tools/serp-checker"
+            href="/resources/solution/serp-checker"
             className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-950 hover:text-neutral-950 shrink-0"
           >
             Run Instant SERP Diagnostic

@@ -232,11 +232,11 @@ export default function ServiceExhaustedByAgencies({
                   Google Search Console case studies
                 </Link>{" "}
                 and our interactive{" "}
-                <Link href="/tools/schema-generator" className="font-bold text-neutral-950 underline">
+                <Link href="/resources/solution/schema-generator" className="font-bold text-neutral-950 underline">
                   Schema
                 </Link>{" "}
                 and{" "}
-                <Link href="/tools/llms-txt-generator" className="font-bold text-neutral-950 underline">
+                <Link href="/resources/solution/llms-txt-generator" className="font-bold text-neutral-950 underline">
                   llms.txt AI tools
                 </Link>
                 .

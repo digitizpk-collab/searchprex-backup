@@ -377,7 +377,7 @@ export default function CaseStudyDetail({ cs, related, guide }: { cs: CaseStudy;
                 </h4>
                 <div className="flex flex-col gap-2">
                   <Link
-                    href="/resources/solutions"
+                    href="/resources/solution"
                     className="flex items-center justify-between text-xs font-semibold text-neutral-200 hover:text-white p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
                   >
                     <span>🛠️ View Solutions Library</span>

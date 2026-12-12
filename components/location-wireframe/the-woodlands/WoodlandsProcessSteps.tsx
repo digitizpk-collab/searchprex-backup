@@ -20,7 +20,7 @@ export default function WoodlandsProcessSteps() {
       ],
       links: [
         { href: '/free-audit', label: 'Request Complimentary Review' },
-        { href: '/tools/serp-checker', label: 'Try Free SERP Checker' },
+        { href: '/resources/solution/serp-checker', label: 'Try Free SERP Checker' },
       ],
       icon: ClipboardCheck,
     },
@@ -37,8 +37,8 @@ export default function WoodlandsProcessSteps() {
         'Custom llms.txt for AI assistant ingestion',
       ],
       links: [
-        { href: '/tools/schema-generator', label: 'Schema Markup Generator' },
-        { href: '/tools/llms-txt-generator', label: 'Generate llms.txt File' },
+        { href: '/resources/solution/schema-generator', label: 'Schema Markup Generator' },
+        { href: '/resources/solution/llms-txt-generator', label: 'Generate llms.txt File' },
       ],
       icon: Hammer,
     },

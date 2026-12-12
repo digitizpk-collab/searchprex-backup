@@ -2224,7 +2224,7 @@ export default function NewsClient({
                   </div>
                   <nav className="flex flex-col gap-2" aria-label="Essential core resources">
                     <Link
-                      href="/tools/schema-generator"
+                      href="/resources/solution/schema-generator"
                       className="group flex flex-col rounded-lg border border-slate-200 bg-white p-2.5 transition-all hover:border-slate-400 hover:shadow-2xs"
                     >
                       <span className="text-xs font-bold text-slate-900 group-hover:text-purple-700">
@@ -2235,7 +2235,7 @@ export default function NewsClient({
                       </span>
                     </Link>
                     <Link
-                      href="/tools/llms-txt-generator"
+                      href="/resources/solution/llms-txt-generator"
                       className="group flex flex-col rounded-lg border border-slate-200 bg-white p-2.5 transition-all hover:border-slate-400 hover:shadow-2xs"
                     >
                       <span className="text-xs font-bold text-slate-900 group-hover:text-purple-700">

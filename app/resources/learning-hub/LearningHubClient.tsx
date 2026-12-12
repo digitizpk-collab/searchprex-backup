@@ -261,7 +261,7 @@ const LEARNING_TRACKS: LearningTrack[] = [
         summary:
           'Remove `| within: collection` across `card-product.liquid` and collection grid snippets so 100% of internal links point to canonical `/products/` URLs.',
         keyDeliverable: 'Clean Canonical Product Grid Snippet',
-        resourceHref: '/resources/solutions',
+        resourceHref: '/resources/solution',
         resourceLabel: 'Copy Shopify Liquid Code Fix',
       },
       {
@@ -337,7 +337,7 @@ const LEARNING_TRACKS: LearningTrack[] = [
         summary:
           'Reduce uncached Time to First Byte (TTFB) from >900ms to <150ms by pruning orphaned autoloaded plugin options and enabling Redis.',
         keyDeliverable: 'SQL Autoload Cleanup Script',
-        resourceHref: '/resources/solutions',
+        resourceHref: '/resources/solution',
         resourceLabel: 'View WordPress SQL & CWV Fix',
       },
       {

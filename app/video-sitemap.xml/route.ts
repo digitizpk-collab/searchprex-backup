@@ -70,7 +70,7 @@ export async function GET() {
       ],
     },
     {
-      loc: `${SITE}/tools/keyword-research`,
+      loc: `${SITE}/resources/solution/keyword-research`,
       videos: [
         {
           thumbnailLoc: `${SITE}/images/video-posters/nicheseo-pro.png`,

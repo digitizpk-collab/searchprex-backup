@@ -34,9 +34,9 @@ const GROUPS: NavGroup[] = [
   {
     label: 'SEO & Technical',
     items: [
-      { label: 'Keyword Research', icon: Search, href: '/tools/keyword-research' },
+      { label: 'Keyword Research', icon: Search, href: '/resources/solution/keyword-research' },
       { label: 'MSO (GSC Optimizer)', icon: Sparkles, href: '/dashboard/pro/mso', badge: 'Live' },
-      { label: 'llms.txt & AI Bot Gen', icon: Sparkles, href: '/tools/llms-txt-generator', badge: 'New' },
+      { label: 'llms.txt & AI Bot Gen', icon: Sparkles, href: '/resources/solution/llms-txt-generator', badge: 'New' },
       { label: 'GSC Regex Library', icon: Search, href: '/resources/gsc-regex-library' },
     ],
   },

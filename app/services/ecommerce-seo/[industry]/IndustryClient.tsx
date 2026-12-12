@@ -211,7 +211,7 @@ export default function IndustryClient({ slug, guide: _guide }: { slug: string; 
                 📰 Read Shopify News →
               </Link>
               <Link
-                href="/resources/solutions"
+                href="/resources/solution"
                 className="inline-flex items-center gap-1 rounded-full bg-neutral-900 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-neutral-800"
               >
                 🛠️ Copy Liquid Code Fix →
@@ -245,7 +245,7 @@ export default function IndustryClient({ slug, guide: _guide }: { slug: string; 
                 📰 Read WordPress News →
               </Link>
               <Link
-                href="/resources/solutions"
+                href="/resources/solution"
                 className="inline-flex items-center gap-1 rounded-full bg-neutral-900 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-neutral-800"
               >
                 🛠️ View CWV &amp; SQL Fix →

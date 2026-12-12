@@ -162,25 +162,25 @@ export default function ServiceSemanticClusterAndLinks({
                   </Link>
                 </li>
                 <li>
-                  <Link href="/tools/schema-generator" className="text-neutral-900 hover:underline flex items-center gap-1.5">
+                  <Link href="/resources/solution/schema-generator" className="text-neutral-900 hover:underline flex items-center gap-1.5">
                     <CheckCircle2 className="h-3.5 w-3.5 text-neutral-900 shrink-0" aria-hidden />
                     <span>JSON-LD Schema Markup Generator</span>
                   </Link>
                 </li>
                 <li>
-                  <Link href="/tools/llms-txt-generator" className="text-neutral-900 hover:underline flex items-center gap-1.5">
+                  <Link href="/resources/solution/llms-txt-generator" className="text-neutral-900 hover:underline flex items-center gap-1.5">
                     <CheckCircle2 className="h-3.5 w-3.5 text-neutral-900 shrink-0" aria-hidden />
                     <span>llms.txt AI Crawler File Builder</span>
                   </Link>
                 </li>
                 <li>
-                  <Link href="/tools/keyword-research" className="text-neutral-900 hover:underline flex items-center gap-1.5">
+                  <Link href="/resources/solution/keyword-research" className="text-neutral-900 hover:underline flex items-center gap-1.5">
                     <CheckCircle2 className="h-3.5 w-3.5 text-neutral-900 shrink-0" aria-hidden />
                     <span>USA Keyword Research &amp; Intent Tool</span>
                   </Link>
                 </li>
                 <li>
-                  <Link href="/tools/serp-checker" className="text-neutral-900 hover:underline flex items-center gap-1.5">
+                  <Link href="/resources/solution/serp-checker" className="text-neutral-900 hover:underline flex items-center gap-1.5">
                     <CheckCircle2 className="h-3.5 w-3.5 text-neutral-900 shrink-0" aria-hidden />
                     <span>Live Google SERP &amp; Map Pack Checker</span>
                   </Link>

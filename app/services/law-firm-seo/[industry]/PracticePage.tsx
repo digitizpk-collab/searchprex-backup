@@ -289,7 +289,7 @@ export default function PracticePage({ page }: { page: IndustryPage }) {
         </div>
         <p className="mx-auto mt-5 max-w-4xl text-center text-xs leading-relaxed text-slate-500">{page.keywordMap.note}</p>
         <p className="mx-auto mt-5 max-w-4xl text-center text-xs leading-relaxed text-slate-500">
-          Search examples are illustrative, not search-volume claims. Validate them in Search Console or the <Link className="font-bold underline" href="/tools/keyword-research">law firm keyword research tool</Link>. Any sample legal copy requires attorney review before publishing.
+          Search examples are illustrative, not search-volume claims. Validate them in Search Console or the <Link className="font-bold underline" href="/resources/solution/keyword-research">law firm keyword research tool</Link>. Any sample legal copy requires attorney review before publishing.
         </p>
       </Band>
 

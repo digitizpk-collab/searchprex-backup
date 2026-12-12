@@ -45,7 +45,7 @@ const TOOLS: Tool[] = [
   { name: "AI Content Suite", href: "/content-generator", desc: "Generate people-first, E-E-A-T content at scale.", icon: FileText, accent: PURPLE },
   // Was "Real keyword volume & difficulty from live data" — the tool shows
   // neither, and never did from live data. It now describes what it does do.
-  { name: "AI Keyword Research", href: "/tools/keyword-research", desc: "Keywords grouped by theme, with intent and the page to build.", icon: Search, accent: PURPLE },
+  { name: "AI Keyword Research", href: "/resources/solution/keyword-research", desc: "Keywords grouped by theme, with intent and the page to build.", icon: Search, accent: PURPLE },
 ];
  
 const fadeUp = {
@@ -138,7 +138,7 @@ export default function ToolsShowcase() {
           transition={{ duration: 0.5 }}
           className="mt-8 text-center"
         >
-          <Link href="/tools" className="inline-flex items-center gap-2 text-sm font-bold transition-all hover:gap-3" style={{ color: PURPLE }}>
+          <Link href="/resources/solution" className="inline-flex items-center gap-2 text-sm font-bold transition-all hover:gap-3" style={{ color: PURPLE }}>
             View all tools <ArrowRight className="h-4 w-4" />
           </Link>
         </motion.div>

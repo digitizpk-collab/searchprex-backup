@@ -15,7 +15,7 @@ export default function KatyProcessExits() {
       body: "We audit your current website crawl, Google Business Profile radius, and the downtown Houston firms outranking you across Harris, Fort Bend, and Waller counties. We establish a definitive baseline of where your firm is cited in AI Overviews, Perplexity, and ChatGPT today.",
       links: [
         { label: "Request a free Katy tear-down", href: "#tear-down-form" },
-        { label: "Try the live SERP checker", href: "/tools/serp-checker" },
+        { label: "Try the live SERP checker", href: "/resources/solution/serp-checker" },
       ],
       progress: "33%",
       icon: Compass,
@@ -32,8 +32,8 @@ export default function KatyProcessExits() {
       headline: "Deploy Hyper-Local Silos with Machine-Readable Schema",
       body: "We author jurisdictional county pages (Harris, Fort Bend, Waller), dedicated community hubs (Cinco Ranch, Fulshear, Brookshire), answer-first legal content, and embed LegalService and FAQPage JSON-LD schema alongside a clean llms.txt file so LLM crawlers understand your exact practice boundaries.",
       links: [
-        { label: "Use schema markup generator", href: "/tools/schema-generator" },
-        { label: "Generate an llms.txt file", href: "/tools/llms-txt-generator" },
+        { label: "Use schema markup generator", href: "/resources/solution/schema-generator" },
+        { label: "Generate an llms.txt file", href: "/resources/solution/llms-txt-generator" },
       ],
       progress: "66%",
       icon: Layers,

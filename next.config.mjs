@@ -68,12 +68,12 @@ const nextConfig = {
       { source: '/contact', destination: 'https://calendly.com/contact-searchprex/30min', permanent: true },
       { source: '/news', destination: '/resources/news', permanent: true },
       {
-        // /nicheseopro is renamed to /tools/keyword-research. Permanent (301)
+        // /nicheseopro is renamed to the canonical keyword research route.
         // so Search Console transfers the old URL's history rather than
         // treating the new one as an unrelated page — it already had
         // impressions at around position 12.
         source: '/nicheseopro',
-        destination: '/tools/keyword-research',
+        destination: '/resources/solution/keyword-research',
         permanent: true,
       },
       {
@@ -276,6 +276,12 @@ const nextConfig = {
       {
         source: '/ai-search',
         destination: '/resources/solution/ai-search',
+        permanent: true,
+      },
+      {
+        // Keep the former PDF URL working while serving the generated file from a route Next/Vercel can resolve reliably.
+        source: '/guides/ecommerce-indexing-playbook.pdf',
+        destination: '/guides/ecommerce-indexing-playbook',
         permanent: true,
       },
       {

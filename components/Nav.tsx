@@ -156,7 +156,7 @@ const PRACTITIONER_VAULTS = [
   { href: "/resources/law-firm-seo-audit-checklist", label: "Law Firm SEO Checklist" },
   { href: "/resources/google-business-profile-checklist", label: "Google Business Profile Checklist" },
   { href: "/resources/local-seo-tips", label: "Local SEO Field Guide" },
-  { href: "/guides/ecommerce-indexing-playbook.pdf", label: "Ecommerce Indexing Guide" },
+  { href: "/guides/ecommerce-indexing-playbook", label: "Ecommerce Indexing Guide" },
 ];
  
 export default function Nav() {

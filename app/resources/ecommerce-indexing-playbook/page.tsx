@@ -98,7 +98,7 @@ export default function EcommerceIndexingPlaybookPage() {
               </p>
             </div>
             <PlaybookTrackedLink
-              href="/guides/ecommerce-indexing-playbook.pdf"
+              href="/guides/ecommerce-indexing-playbook"
               target="_blank"
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-neutral-900 px-5 py-3 text-sm font-bold text-white hover:bg-neutral-800"
               eventName="playbook_pdf_click"

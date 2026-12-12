@@ -230,7 +230,7 @@ export default function AISearchPage() {
               📰 Read GEO Factor Study →
             </Link>
             <Link
-              href="/tools/llms-txt-generator"
+              href="/resources/solution/llms-txt-generator"
               className="inline-flex items-center gap-1 rounded-full bg-violet-950 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-neutral-900"
             >
               ⚡ Generate llms.txt File →

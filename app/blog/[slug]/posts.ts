@@ -1999,7 +1999,7 @@ function searchprex_enrich_product_schema( $markup, $product ) {
         <li><strong>Google autocomplete and "People also ask"</strong> — type the start of a matter plus your city and note what Google suggests, then read the questions in the People also ask box. These are the questions to answer in guides.</li>
         <li><strong>Google Keyword Planner</strong> — free inside a Google Ads account. It often shows broad ranges rather than exact numbers, which is enough to compare phrases against each other.</li>
       </ul>
-      <p>To speed up the grouping step, our free <a href="/tools/keyword-research">AI keyword research tool</a> takes a topic and returns keywords grouped by theme with the intent behind each and the page to build. It shows no search volumes, on purpose — volumes need a paid data source, and inventing them helps nobody.</p>
+      <p>To speed up the grouping step, our free <a href="/resources/solution/keyword-research">AI keyword research tool</a> takes a topic and returns keywords grouped by theme with the intent behind each and the page to build. It shows no search volumes, on purpose — volumes need a paid data source, and inventing them helps nobody.</p>
 
       <h2>Step 5 — Map one topic to one page</h2>
       <p>Give every page one main topic and a handful of close variations. Two pages chasing the same search split your signals and usually both lose. A simple map for a small family law firm might look like this:</p>
@@ -2012,7 +2012,7 @@ function searchprex_enrich_product_schema( $markup, $product ) {
           <tr><td>Guide</td><td>how is custody decided in [state]</td><td>best interests of the child, custody factors</td></tr>
         </tbody>
       </table>
-      <p>Then write the title of each page for its main topic, with the place, and check how it will look in results with the <a href="/tools/serp-simulator">SERP simulator</a> — the end of a long title gets cut.</p>
+      <p>Then write the title of each page for its main topic, with the place, and check how it will look in results with the <a href="/resources/solution/serp-simulator">SERP simulator</a> — the end of a long title gets cut.</p>
 
       <h2>Step 6 — Look at the results before you write</h2>
       <p>Search each main topic yourself and look at what Google shows. If the map pack sits at the top, your Business Profile matters as much as the page. If the first results are Avvo, FindLaw and Justia, a specific, well-answered page can outrank a directory listing. If an AI Overview answers the question, write the answer plainly in the first paragraph so it can be quoted. The results tell you what kind of page Google thinks the search deserves.</p>

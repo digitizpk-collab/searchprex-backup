@@ -1234,7 +1234,7 @@ export default function PersonalInjuryExecutiveView({
               <p className="mt-2 text-xs text-slate-600">24/7 emergency arrest search architecture for DWI and felony trial attorneys.</p>
             </Link>
 
-            <Link href="/tools/keyword-research" className="rounded-xl border border-slate-200 bg-white p-5 transition hover:border-slate-400">
+            <Link href="/resources/solution/keyword-research" className="rounded-xl border border-slate-200 bg-white p-5 transition hover:border-slate-400">
               <span className="text-xs font-black uppercase tracking-wider text-slate-400">Free Law Tool</span>
               <p className="mt-1 text-sm font-black text-slate-950">Law Firm Keyword Research Tool</p>
               <p className="mt-2 text-xs text-slate-600">Inspect commercial intent and volume benchmarks for personal injury queries.</p>

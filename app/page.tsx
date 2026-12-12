@@ -1202,7 +1202,7 @@ export default function Home() {
             </Link>
 
             <Link
-              href="/tools"
+              href="/resources/solution"
               className="group flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 transition-all hover:border-neutral-900 hover:shadow-md"
             >
               <div>

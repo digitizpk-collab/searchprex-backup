@@ -12,7 +12,7 @@ export default function PlanoProcessSteps() {
       icon: MapPin,
       desc: 'In an affluent, newcomer-heavy market like Plano, a verified Google Business Profile with recent reviews and proper service area setup decides who gets called first. We build review velocity, correct postal entities, and track geo-grids.',
       linkText: 'Explore local SERP checker',
-      linkHref: '/tools/serp-checker',
+      linkHref: '/resources/solution/serp-checker',
     },
     {
       num: '02',
