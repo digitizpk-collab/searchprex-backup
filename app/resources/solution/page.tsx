@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import SolutionsClient from '@/app/resources/solutions/SolutionsClient'
@@ -81,6 +82,21 @@ export default function SolutionPage() {
         />
       ))}
       <SolutionsClient mode="international" />
+      <section aria-labelledby="audit-resources-heading" className="mx-auto my-16 max-w-6xl px-6">
+        <p className="text-sm font-semibold uppercase tracking-wide text-slate-600">Continue your SEO audit</p>
+        <h2 id="audit-resources-heading" className="mt-2 text-2xl font-bold text-slate-950">Free resources for technical SEO and Search Console</h2>
+        <p className="mt-3 max-w-3xl text-slate-700">Use the checklist to work through crawl and indexing checks, then apply regex filters to group Search Console queries and page URLs.</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <Link href="/resources/technical-seo-checklist" className="rounded-xl border border-slate-200 p-5 hover:border-slate-400">
+            <span className="font-semibold text-slate-950">Technical SEO audit checklist</span>
+            <span className="mt-2 block text-sm text-slate-700">Work through 26 practical checks for crawling, indexing, redirects and page experience.</span>
+          </Link>
+          <Link href="/resources/gsc-regex-library" className="rounded-xl border border-slate-200 p-5 hover:border-slate-400">
+            <span className="font-semibold text-slate-950">Google Search Console regex library</span>
+            <span className="mt-2 block text-sm text-slate-700">Find useful query and page patterns with ready-to-use Search Console filters.</span>
+          </Link>
+        </div>
+      </section>
       <Footer />
     </>
   )

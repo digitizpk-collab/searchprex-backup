@@ -72,6 +72,7 @@ const PROCESS = [
 
 const RELATED = [
   { href: "/resources/technical-seo-checklist", title: "Technical SEO checklist", body: "26 checks you can run with free Google tools. No email." },
+  { href: "/resources/gsc-regex-library", title: "Google Search Console regex library", body: "Filter query and page data to find patterns in clicks, impressions and indexing issues." },
   { href: "/blog/fix-crawled-currently-not-indexed-ecommerce", title: "Fix “Crawled – currently not indexed”", body: "Why Google drops pages it has already read, and the fixes." },
   { href: "/blog/crawl-budget-optimization-guide", title: "Crawl budget guide", body: "How to find and stop the URLs eating your crawl." },
   { href: "/blog/google-indexing-api-python", title: "The Indexing API is not a shortcut", body: "What it is really for, and what to do instead." },

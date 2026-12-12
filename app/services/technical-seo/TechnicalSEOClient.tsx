@@ -345,6 +345,7 @@ export default function TechnicalSEOClient() {
             <TextLink href="/services/technical-seo/technical-seo-audit">Technical SEO audit service</TextLink>
             <div><TextLink href="/services/technical-seo/indexing-recovery">Pages not indexed? Indexing recovery</TextLink></div>
             <div><TextLink href="/resources/technical-seo-checklist">Free technical SEO checklist (26 checks)</TextLink></div>
+            <div><TextLink href="/resources/gsc-regex-library">Search Console regex filters for query and page analysis</TextLink></div>
           </div>
           <CheckPanel title="What I check in a crawl" items={crawlChecks} />
         </div>
