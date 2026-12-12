@@ -25,7 +25,7 @@ const explore = [
 const resources = [
   { href: "/resources/news", label: "SEO news & updates" },
   { href: "/resources/learning-hub", label: "SEO learning guides" },
-  { href: "/tools", label: "Free SEO tools" },
+  { href: "/resources/solution", label: "Free SEO tools" },
   { href: "/resources/solution/serp-checker", label: "SERP Checker" },
   { href: "/resources/technical-seo-checklist", label: "Technical SEO checklist" },
   { href: "/resources/gsc-regex-library", label: "Search Console regex library" },
