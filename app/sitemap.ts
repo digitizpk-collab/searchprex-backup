@@ -158,15 +158,28 @@ function absolute(path: string): string {
  * then told to ignore, and shows up in Search Console as "Alternate page with
  * proper canonical tag".
  *
- *   /nicheseopro       308s to /resources/solution/keyword-research (next.config redirect)
- *   /all-case-studies  308s to /case-studies (next.config redirect)
- *   /action-plan       declares canonical /free-audit (app/action-plan/page.tsx)
- *
- * Both have published CMS rows, so removing them from STATIC_ROUTES is not
- * enough — the CMS loop re-adds them. Same reason the gated-route guard lives
- * inside `add`.
+ * Redirect aliases also appear in old CMS canonicalUrl fields. Keep the source
+ * routes out even when the CMS still publishes them; their final destinations
+ * are already in STATIC_ROUTES.
  */
-const NON_CANONICAL_ROUTES = new Set(["/nicheseopro", "/all-case-studies", "/action-plan"]);
+const NON_CANONICAL_ROUTES = new Set([
+  "/nicheseopro",
+  "/all-case-studies",
+  "/action-plan",
+  "/resources/discussions",
+  "/resources/solutions",
+  "/tools",
+  "/tools/ai-search",
+  "/tools/keyword-research",
+  "/tools/llms-txt-generator",
+  "/tools/schema-generator",
+  "/tools/serp-checker",
+  "/tools/serp-simulator",
+  "/intake-assistant",
+  "/case-calculator",
+  "/ai-search",
+  "/guides/ecommerce-indexing-playbook.pdf",
+]);
 
 /**
  * Routes whose page sets `robots: noindex` in its own `metadata` export.
