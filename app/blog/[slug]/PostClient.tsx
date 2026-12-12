@@ -165,8 +165,8 @@ function getArticleTelemetry(category: string = "", slug: string = "") {
     return {
       eyebrow: "Confirmed 2026 Local Search Telemetry",
       title: "US Regional Local Pack Proximity Volatility & Geo-Coordinate Clustering",
-      newsHref: "/resources/news/us-regional-seo-map-pack-proximity-compression-metro-volatility",
-      newsLabel: "📰 Read Proximity Volatility Study →",
+      newsHref: "/resources/news/local-seo-updates",
+      newsLabel: "📰 Read local SEO updates →",
       solutionsLabel: "🛠️ View Local Playbook →",
       themeBg: "bg-emerald-50/75 border-emerald-200 text-emerald-950",
       pillBg: "bg-emerald-600 text-white",

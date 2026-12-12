@@ -77,6 +77,8 @@ export async function GET() {
   const byPage = new Map<string, Set<string>>();
 
   const addImages = (pageUrl: string, images: Array<string | null | undefined>) => {
+    const pagePath = new URL(pageUrl, SITE).pathname;
+    if (pagePath === "/resources/news/us-regional-seo-map-pack-proximity-compression-metro-volatility") return;
     for (const raw of images) {
       const url = absolute((raw || "").trim());
       if (!url) continue;

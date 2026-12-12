@@ -37,16 +37,6 @@ export default function SerpCheckerSolutionPage() {
     ],
   };
 
-  const softwareAppSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "SearchPrex SERP Checker",
-    applicationCategory: "SEOApplication",
-    operatingSystem: "Web",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    description: "A free point-in-time checker for Google organic results by keyword and selected country. Live results depend on provider availability; preview results are labeled and are not measured rankings.",
-  };
-
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -60,7 +50,6 @@ export default function SerpCheckerSolutionPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <SerpCheckerClient faqs={SERP_FAQS} />
       <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">

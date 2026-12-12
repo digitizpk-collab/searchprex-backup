@@ -114,23 +114,11 @@ export default function SchemaGeneratorSolutionPage() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebApplication",
-        "@id": `${PAGE_URL}#app`,
-        name: "SearchPrex Schema Markup Generator",
-        url: PAGE_URL,
-        description: DESCRIPTION,
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "Web",
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        creator: organizationRef,
-      },
-      {
         "@type": "WebPage",
         "@id": `${PAGE_URL}#webpage`,
         url: PAGE_URL,
         name: TITLE,
         isPartOf: websiteRef,
-        mainEntity: { "@id": `${PAGE_URL}#app` },
         author: founderRef,
         dateModified: LAST_REVIEWED,
       },

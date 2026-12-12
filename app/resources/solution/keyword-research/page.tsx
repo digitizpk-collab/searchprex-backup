@@ -71,16 +71,6 @@ export default function KeywordResearchSolutionPage() {
     ],
   };
 
-  const softwareAppSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "Law Firm Keyword Research Tool",
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    description: "US law firm keyword research intelligence by practice area and state.",
-  };
-
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -96,7 +86,6 @@ export default function KeywordResearchSolutionPage() {
   return (
     <main id="main-content" className="bg-white pt-24 sm:pt-28 min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <div className="mx-auto max-w-6xl px-4 pb-4 sm:px-6">

@@ -61,11 +61,11 @@ const SOLUTION_JSON_LD = [
       url: SITE,
     },
     hasPart: [
-      { '@type': 'SoftwareApplication', name: 'SERP Checker', url: `${SITE}/resources/solution/serp-checker` },
-      { '@type': 'SoftwareApplication', name: 'llms.txt Generator', url: `${SITE}/resources/solution/llms-txt-generator` },
-      { '@type': 'SoftwareApplication', name: 'Schema Markup Generator', url: `${SITE}/resources/solution/schema-generator` },
-      { '@type': 'SoftwareApplication', name: 'SERP Simulator', url: `${SITE}/resources/solution/serp-simulator` },
-      { '@type': 'SoftwareApplication', name: 'AI Search', url: `${SITE}/resources/solution/ai-search` },
+      { '@type': 'WebPage', name: 'SERP Checker', url: `${SITE}/resources/solution/serp-checker` },
+      { '@type': 'WebPage', name: 'llms.txt Generator', url: `${SITE}/resources/solution/llms-txt-generator` },
+      { '@type': 'WebPage', name: 'Schema Markup Generator', url: `${SITE}/resources/solution/schema-generator` },
+      { '@type': 'WebPage', name: 'SERP Simulator', url: `${SITE}/resources/solution/serp-simulator` },
+      { '@type': 'WebPage', name: 'AI Search', url: `${SITE}/resources/solution/ai-search` },
     ],
   },
 ]

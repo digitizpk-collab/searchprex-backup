@@ -71,23 +71,11 @@ export default function SerpSimulatorSolutionPage() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebApplication",
-        "@id": `${PAGE_URL}#app`,
-        name: "SearchPrex SERP Simulator",
-        url: PAGE_URL,
-        description: DESCRIPTION,
-        applicationCategory: "SEOApplication",
-        operatingSystem: "Any (browser-based)",
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        creator: organizationRef,
-      },
-      {
         "@type": "WebPage",
         "@id": `${PAGE_URL}#webpage`,
         url: PAGE_URL,
         name: TITLE,
         isPartOf: websiteRef,
-        mainEntity: { "@id": `${PAGE_URL}#app` },
         author: founderRef,
         dateModified: LAST_REVIEWED,
       },

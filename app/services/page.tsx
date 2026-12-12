@@ -297,24 +297,6 @@ export default function ServicesPage() {
     })),
   };
 
-  const professionalServiceSchema = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": `${SITE}/services/#professionalservice`,
-    name: "SearchPrex SEO Services",
-    url: `${SITE}/services`,
-    logo: `${SITE}/logo.png`,
-    priceRange: "$$",
-    areaServed: { "@type": "Country", name: "United States" },
-    serviceType: [
-      "Law Firm SEO",
-      "Ecommerce SEO",
-      "Local SEO",
-      "Technical SEO",
-      "AI Search Optimization (GEO & AEO)"
-    ]
-  };
-
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -328,7 +310,7 @@ export default function ServicesPage() {
   return (
     <main>
       <SeoFixSchema path="/services" />
-      {[breadcrumbSchema, itemListSchema, professionalServiceSchema, faqSchema].map((schema, i) => (
+      {[breadcrumbSchema, itemListSchema, faqSchema].map((schema, i) => (
         <script key={i} type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}

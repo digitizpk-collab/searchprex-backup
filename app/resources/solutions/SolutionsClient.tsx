@@ -72,7 +72,7 @@ const INITIAL_SOLUTIONS: SolutionPlaybook[] = [
       'Inspect the updated URL in Google Search Console -> Live Test -> Request Indexing, then monitor the Page Indexing report over 7–14 days.',
     serviceLink: { label: 'Hire Technical SEO Engineers', href: '/services/technical-seo' },
     guideLink: { label: 'Technical SEO Audit Checklist', href: '/resources/technical-seo-checklist' },
-    newsLink: { label: 'US Regional Proximity Volatility News', href: '/resources/news/us-regional-seo-map-pack-proximity-compression-metro-volatility' },
+    newsLink: { label: 'Latest Local SEO Updates', href: '/resources/news/local-seo-updates' },
   },
   {
     id: 'sol-2',

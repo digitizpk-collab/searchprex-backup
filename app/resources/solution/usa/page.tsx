@@ -60,9 +60,9 @@ const SOLUTION_USA_JSON_LD = [
       url: SITE,
     },
     hasPart: [
-      { '@type': 'SoftwareApplication', name: 'AI Intake Assistant', url: `${SITE}/resources/solution/intake-assistant` },
-      { '@type': 'SoftwareApplication', name: 'Lost Case Calculator', url: `${SITE}/resources/solution/case-calculator` },
-      { '@type': 'SoftwareApplication', name: 'Law Firm Keyword Research', url: `${SITE}/resources/solution/keyword-research` },
+      { '@type': 'WebPage', name: 'AI Intake Assistant', url: `${SITE}/resources/solution/intake-assistant` },
+      { '@type': 'WebPage', name: 'Lost Case Calculator', url: `${SITE}/resources/solution/case-calculator` },
+      { '@type': 'WebPage', name: 'Law Firm Keyword Research', url: `${SITE}/resources/solution/keyword-research` },
     ],
   },
 ]

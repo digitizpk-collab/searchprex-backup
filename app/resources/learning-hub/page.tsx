@@ -55,38 +55,6 @@ const LEARNING_HUB_JSON_LD = [
       name: 'SearchPrex',
       url: SITE,
     },
-    hasPart: [
-      {
-        '@type': 'Course',
-        name: 'Core Technical SEO & AI Search Visibility Track',
-        description: 'Crawl budget architecture, semantic entity graphs, Core Web Vitals, and Gemini AI Overview citation engineering.',
-        provider: { '@type': 'Organization', name: 'SearchPrex', sameAs: SITE },
-      },
-      {
-        '@type': 'Course',
-        name: 'Law Firm SEO & Local 3-Pack Domination Track',
-        description: 'Practice-area hub architecture, State Bar E-E-A-T verification, GBP compliance, and high-value case acquisition.',
-        provider: { '@type': 'Organization', name: 'SearchPrex', sameAs: SITE },
-      },
-      {
-        '@type': 'Course',
-        name: 'Ecommerce Store SEO & Category Revenue Track',
-        description: 'Faceted navigation index rules, ProductGroup schema, Merchant Center alignment, and commercial PLP optimization.',
-        provider: { '@type': 'Organization', name: 'SearchPrex', sameAs: SITE },
-      },
-      {
-        '@type': 'Course',
-        name: 'Shopify Store Liquid SEO & Agentic Commerce Track',
-        description: 'Eliminating /collections/*/products/* duplicate URLs, robots.txt.liquid customization, and Shopify metaobject hubs.',
-        provider: { '@type': 'Organization', name: 'SearchPrex', sameAs: SITE },
-      },
-      {
-        '@type': 'Course',
-        name: 'WordPress & WooCommerce High-Speed SEO Track',
-        description: 'Database autoload optimization, Redis object caching, custom schema injection, and Core Web Vitals mastery.',
-        provider: { '@type': 'Organization', name: 'SearchPrex', sameAs: SITE },
-      },
-    ],
   },
 ]
 

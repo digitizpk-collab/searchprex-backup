@@ -166,6 +166,7 @@ const NON_CANONICAL_ROUTES = new Set([
   "/nicheseopro",
   "/all-case-studies",
   "/action-plan",
+  "/resources/news/us-regional-seo-map-pack-proximity-compression-metro-volatility",
   "/resources/discussions",
   "/resources/solutions",
   "/tools",
