@@ -15,8 +15,8 @@ import { OFFER_CTA } from "@/lib/offer";
 import { SITE, founderRef } from "@/lib/site-schema";
 
 const PAGE_URL = `${SITE}/resources/technical-seo-checklist`;
-const TITLE = "Technical SEO Audit Checklist, Free to Run";
-const DESCRIPTION = `${TECH_TOTAL_CHECKS} technical SEO checks: crawling, indexing, redirects, rendering, Core Web Vitals and AI crawlers. Free, no email, run with free Google tools.`;
+const TITLE = `Technical SEO Audit Checklist: Free ${TECH_TOTAL_CHECKS}-Point Guide`;
+const DESCRIPTION = `Run ${TECH_TOTAL_CHECKS} technical SEO checks for crawling, indexing, sitemaps, canonicals, rendering and Core Web Vitals. Free checklist with browser-saved progress and verification steps.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -41,7 +41,7 @@ export default function TechnicalChecklistPage() {
         author: founderRef,
         publisher: { "@id": `${SITE}/#organization` },
         isPartOf: { "@id": `${SITE}/#website` },
-        dateModified: "2026-09-28",
+        dateModified: "2026-12-12",
         about: [{ "@type": "Thing", name: "Technical SEO" }, { "@type": "Thing", name: "SEO audit" }],
       },
       {
@@ -105,7 +105,13 @@ export default function TechnicalChecklistPage() {
             <Link href="/services/technical-seo" className={link}>
               technical SEO
             </Link>
-            .
+            . Start with crawl access, index coverage and canonical signals, then work through the remaining checks by template. For query and URL grouping in Search Console, use the{" "}
+            <Link href="/resources/gsc-regex-library" className={link}>
+              GSC regex library
+            </Link>; to inspect a country-level result snapshot, use the{" "}
+            <Link href="/resources/solution/serp-checker" className={link}>
+              SERP checker
+            </Link>.
           </p>
         </div>
       </div>

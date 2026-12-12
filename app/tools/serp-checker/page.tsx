@@ -18,19 +18,19 @@ const SITE = "https://www.searchprex.com";
 export const SERP_FAQS = [
   {
     q: "How does the SearchPrex SERP Checker work?",
-    a: "It pulls the live Google results page for your exact keyword and country in real time. It scans the top 100 organic positions for your domain, tracks competitor positions in the top 10, and highlights all active SERP features (like AI Overviews, Featured Snippets, and People Also Ask).",
+    a: "Enter a domain, up to five keywords, and a country. When a live search provider returns data, the checker looks for the domain in the returned organic results and shows available SERP features and competing pages. If live data is unavailable, the result is labeled as a preview and is not a measured ranking.",
   },
   {
-    q: "Why won't the tool just estimate my ranking?",
-    a: "Because an estimate dressed up as a position is misleading. SearchPrex checks live Google search results so you get verified rankings rather than guessed or fabricated numbers.",
+    q: "Does the SERP checker provide ongoing rank tracking?",
+    a: "No. It runs a point-in-time check for the selected country; it does not keep a ranking history or monitor positions over time. Use Search Console for your site's query performance history.",
   },
   {
-    q: "How will the SERP checker find my ranking once it's live?",
-    a: "It pulls the Google results page for your keyword and location, then scans the top 100 organic positions for your domain — subdomains included. You get the exact position, the URL that ranks, and the competitors sitting above you.",
+    q: "What does “Not measured” mean?",
+    a: "It means the live search data provider was not available for that request, so the checker has not confirmed your domain's ranking. Preview examples explain the report layout only and must not be treated as actual Google positions.",
   },
   {
     q: "Why does my position differ from what I see in Google?",
-    a: "Your own searches are personalised by location, search history and device, and they often show your site higher than it really ranks. A clean, un-personalised check for the country you pick is the number worth tracking.",
+    a: "Search results can vary by location, device, time, and search context. This checker selects a country, not a city or device, and reports a point-in-time result snapshot; it may differ from a manual search or Search Console's aggregated performance data.",
   },
   {
     q: "What is a SERP feature?",
@@ -38,11 +38,11 @@ export const SERP_FAQS = [
   },
   {
     q: "What does the AI Overview row mean?",
-    a: "Google increasingly answers queries with an AI Overview above the classic results. When your domain is cited there it matters more than position #1, so the tool flags it separately from your organic rank.",
+    a: "When the live provider returns an AI Overview and a source reference for your domain, the checker displays that citation separately from an organic ranking. A preview row is illustrative only and does not confirm that your domain was cited.",
   },
   {
     q: "Is it really free, and is there a limit?",
-    a: "Free, no signup and no email gate. You can check up to 5 keywords per run. For continuous tracking across hundreds of keywords, that's what NicheSEO Pro is for.",
+    a: "The public checker is free to use without signing up and accepts up to five keywords per run. It is a one-time check, not a stored rank-tracking campaign.",
   },
 ];
 

@@ -23,9 +23,9 @@ import { GSC_REGEX_PATTERNS } from "@/lib/gsc-regex-data";
 import GscRegexClient from "./GscRegexClient";
 
 const PAGE_URL = `${SITE}/resources/gsc-regex-library`;
-const TITLE = "Search Console Regex Library & Filter Builder (2026)";
+const TITLE = "Google Search Console Regex: 25+ Free Filters & Builder";
 const DESCRIPTION =
-  "25+ copy-paste regex filters for Search Console: AI-style queries, non-branded traffic, law firm intent, ecommerce SKUs and index bloat.";
+  "Copy-and-paste Google Search Console regex filters for queries and pages. Use the free builder, RE2 notes, and patterns for branded searches, ecommerce URLs, and technical audits.";
 
 const FAQS = [
   {
@@ -88,7 +88,7 @@ export default function GscRegexLibraryPage() {
         author: founderRef,
         publisher: organizationRef,
         isPartOf: websiteRef,
-        dateModified: "2026-09-30",
+        dateModified: "2026-12-12",
         about: [
           { "@type": "Thing", name: "Google Search Console" },
           { "@type": "Thing", name: "Regular expressions (RE2)" },
@@ -185,10 +185,26 @@ export default function GscRegexLibraryPage() {
             <Link href="/resources/woocommerce-seo-checklist" className={inlineLink} style={{ color: color.primary }}>
               WooCommerce SEO Checklist
             </Link>
-            .
+            . For a point-in-time, country-level SERP check, see the{" "}
+            <Link href="/resources/solution/serp-checker" className={inlineLink} style={{ color: color.primary }}>
+              SERP checker
+            </Link>.
           </p>
         </div>
       </div>
+
+      <Section tone="surface" width="narrow">
+        <SectionHeading
+          eyebrow="Quick start"
+          title="How to use a Google Search Console regex filter"
+          subtitle="Choose the dimension first: Query filters search terms; Page filters URL paths. Then apply a pattern and compare the filtered report over the same date range."
+        />
+        <ol className="mt-6 list-decimal space-y-3 pl-5 text-sm leading-6" style={{ color: color.ink }}>
+          <li>In Search Console, open Performance → Search results and add a Query or Page filter.</li>
+          <li>Choose Custom (regex), select Matches regex or Doesn’t match regex, and paste a pattern from the library.</li>
+          <li>Review clicks, impressions, CTR, and average position together. A filter groups existing data; it does not change rankings.</li>
+        </ol>
+      </Section>
 
       {/* Main Interactive Regex Vault */}
       <Section>

@@ -133,9 +133,9 @@ export default function SerpCheckerClient({ faqs }: { faqs: Faq[] }) {
             <span className="text-neutral-950">rank on Google?</span>
           </h1>
           <p className="text-slate-600 text-lg max-w-2xl leading-relaxed mb-8">
-            Your own searches are personalised — they flatter you. Enter a domain and up to{" "}
-            {MAX_KEYWORDS} keywords to check your exact Google position in the top 100, see which
-            SERP features own each query, and inspect the top 10 results in the country you pick.
+            Your own searches can vary by location and context. Enter a domain and up to{" "}
+            {MAX_KEYWORDS} keywords for a country-level snapshot of returned Google results, available SERP features,
+            and whether your domain appears in the returned top 100. This is a point-in-time check, not historical tracking.
           </p>
           <p className="text-slate-600 text-sm max-w-2xl leading-relaxed -mt-4 mb-8">
             Want to see how a title and meta description will look in Google instead?{" "}
@@ -292,7 +292,7 @@ export default function SerpCheckerClient({ faqs }: { faqs: Faq[] }) {
                   Want the real position for {data.domain}?
                 </p>
                 <p className="max-w-xl text-sm text-slate-600">
-                  Automated position tracking isn&apos;t switched on yet — but the founder will run
+                  Live position data wasn&apos;t available for this request — but the founder can run
                   {data.results.length === 1 ? " your keyword " : ` all ${data.results.length} of your keywords `}
                   by hand and send back the actual numbers, who&apos;s outranking you, and a 90-day
                   plan. Free, within 24 hours.
@@ -562,7 +562,7 @@ function ResultCard({ result: r }: { result: SerpKeywordResult }) {
               <>
                 We haven&apos;t checked where{" "}
                 <strong className="text-neutral-950">{r.yourDomain}</strong> ranks for this keyword —
-                that needs a live reading of Google, which isn&apos;t switched on yet.
+                that needs live search data, which wasn&apos;t available for this request.
               </>
             ) : (
               <>
