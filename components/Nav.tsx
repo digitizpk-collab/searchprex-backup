@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Logo } from "@/components/Logo";
-import { CITY_PAGES } from "@/lib/city-pages";
 import LocalSeoNewsSubscriptionBar from "@/components/news/LocalSeoNewsSubscriptionBar";
  
 /** `sub` = a spoke page, shown indented under the pillar above it. */
@@ -39,19 +38,11 @@ const navLinks: NavLink[] = [
     // because the hub used to 404.
     dropdownItems: [
       { href: "/locations", label: "All locations" },
-      ...CITY_PAGES.flatMap((c) => {
-        if (c.citySlug === "cleveland" && c.stateSlug === "ohio") {
-          return [
-            { href: `/locations/${c.stateSlug}/${c.citySlug}`, label: `${c.city}, ${c.stateAbbr} (Master Hub)` },
-            { href: "/locations/ohio/cleveland/personal-injury", label: "• Personal Injury SEO", sub: true },
-            { href: "/locations/ohio/cleveland/criminal-defense", label: "• Criminal Defense & OVI", sub: true },
-            { href: "/locations/ohio/cleveland/family-law", label: "• Family Law & Divorce", sub: true },
-            { href: "/locations/ohio/cleveland/medical-malpractice", label: "• Medical Malpractice", sub: true },
-            { href: "/locations/ohio/cleveland/workers-compensation", label: "• Workers' Comp & BWC", sub: true },
-          ];
-        }
-        return [{ href: `/locations/${c.stateSlug}/${c.citySlug}`, label: `${c.city}, ${c.stateAbbr}` }];
-      }),
+      { href: "/locations/michigan/detroit", label: "Detroit, MI" },
+      { href: "/locations/michigan/grand-rapids", label: "Grand Rapids, MI" },
+      { href: "/locations/ohio/cleveland", label: "Cleveland, OH" },
+      { href: "/locations/pennsylvania/philadelphia", label: "Philadelphia, PA" },
+      { href: "/locations/new-mexico/albuquerque", label: "Albuquerque, NM" },
       { href: "/locations/kansas", label: "Kansas — all cities" },
     ],
   },
@@ -92,72 +83,70 @@ const navLinks: NavLink[] = [
 ];
 
 const NEWS_DROPDOWN_ITEMS = [
-  { href: "/resources/news/technical", label: "Technical SEO", badge: "Technical" },
-  { href: "/resources/news/local-seo-updates", label: "Local SEO & GBP Updates", badge: "Local" },
-  { href: "/resources/news/ai-geo", label: "AI Visibility & GEO", badge: "AI & GEO" },
-  { href: "/resources/news/ecommerce", label: "Ecommerce Store SEO", badge: "Ecommerce" },
-  { href: "/resources/news/shopify-store", label: "Shopify Store SEO", badge: "Shopify" },
-  { href: "/resources/news/wordpress", label: "WordPress & WooCommerce", badge: "WordPress" },
-  { href: "/resources/news/law-firm", label: "Law Firm SEO", badge: "Law Firm" },
-  { href: "/resources/news/tools", label: "SEO Tools & GSC", badge: "Tools" },
-  { href: "/resources/news/usa", label: "USA Regional Radar", badge: "USA" },
+  { href: "/resources/news/technical", label: "Technical SEO" },
+  { href: "/resources/news/local-seo-updates", label: "Local SEO & Google Business Profile" },
+  { href: "/resources/news/ai-geo", label: "AI Search & Visibility" },
+  { href: "/resources/news/ecommerce", label: "Ecommerce SEO" },
+  { href: "/resources/news/shopify-store", label: "Shopify SEO" },
+  { href: "/resources/news/wordpress", label: "WordPress & WooCommerce SEO" },
+  { href: "/resources/news/law-firm", label: "Law Firm SEO" },
+  { href: "/resources/news/tools", label: "SEO Tools & Search Console" },
+  { href: "/resources/news/usa", label: "U.S. Local Search" },
 ];
 
 // ─── Services Mega-Menu Data ─────────────────────────────────────────────────
 const LAW_FIRM_ITEMS = [
-  { href: "/services/law-firm-seo",                                    label: "Law Firm SEO Master Hub",          isHub: true },
+  { href: "/services/law-firm-seo",                                    label: "Law Firm SEO Overview",            isHub: true },
   { href: "/services/law-firm-seo/personal-injury",                    label: "Personal Injury Lawyers SEO" },
   { href: "/services/law-firm-seo/family-law",                         label: "Family Law & Divorce SEO" },
   { href: "/services/law-firm-seo/criminal-defense",                   label: "Criminal Defense & DUI SEO" },
   { href: "/services/law-firm-seo/estate-planning",                    label: "Estate Planning & Probate SEO" },
   { href: "/services/law-firm-seo/mass-torts",                         label: "Mass Torts & MDL Docket SEO" },
   { href: "/services/law-firm-seo/google-business-profile-for-lawyers", label: "GBP for Lawyers" },
-  { href: "/locations/ohio/cleveland",                                 label: "Cleveland Hub & Practice Desks" },
+  { href: "/locations/ohio/cleveland",                                 label: "Cleveland Legal SEO" },
 ];
 
 const ECOMMERCE_ITEMS = [
-  { href: "/services/ecommerce-seo",                     label: "eCommerce SEO Master Hub",   isHub: true },
+  { href: "/services/ecommerce-seo",                     label: "Ecommerce SEO Overview",     isHub: true },
   { href: "/services/ecommerce-seo/shopify",             label: "Shopify Theme SEO" },
-  { href: "/services/ecommerce-seo/woocommerce",         label: "WooCommerce Tech Core" },
+  { href: "/services/ecommerce-seo/woocommerce",         label: "WooCommerce SEO" },
   { href: "/services/ecommerce-seo/product-page-seo",   label: "Product Page (PDP) SEO" },
 ];
 
 const LOCAL_TARGETING_ITEMS = [
-  { href: "/services/local-seo",                                        label: "Local SEO Master Hub",           isHub: true },
+  { href: "/services/local-seo",                                        label: "Local SEO Overview",             isHub: true },
   { href: "/services/local-seo/google-business-profile-optimization",   label: "GBP Optimization" },
-  { href: "/services/local-seo/google-business-profile-suspended",      label: "GBP Suspension & Appeals" },
+  { href: "/services/local-seo/google-business-profile-suspended",      label: "Google Business Profile Suspensions" },
   { href: "/services/local-seo/hvac",                                   label: "HVAC Contractor SEO" },
   { href: "/services/local-seo/roofing",                                label: "Roofing Specialist SEO" },
   { href: "/services/local-seo/cleaning",                               label: "Cleaning & Remodeling SEO" },
 ];
 
 const INTERNATIONAL_SOLUTIONS = [
-  { href: "/resources/solution#playbooks", label: "Engineering Issue Playbooks", badge: "Playbooks", desc: "Root-cause fixes for GSC indexing, canonical loops & LCP" },
-  { href: "/resources/solution/serp-checker", label: "Live SERP Ranking Checker", badge: "Live", desc: "40+ countries ranking & SERP feature telemetry" },
+  { href: "/resources/solution#playbooks", label: "Technical SEO Playbooks", desc: "Practical fixes for indexing, canonical and page speed issues" },
+  { href: "/resources/solution/serp-checker", label: "SERP Checker", desc: "Preview search results by country and device" },
   { href: "/resources/solution/schema-generator", label: "Schema Markup Generator", desc: "Google-validated JSON-LD for Local, Law & Ecommerce" },
-  { href: "/resources/solution/llms-txt-generator", label: "llms.txt & AI Crawler Generator", desc: "AI bot directives for ChatGPT, Perplexity & Claude" },
-  { href: "/resources/solution/serp-simulator", label: "SERP Snippet Simulator", desc: "600px desktop & 960px mobile pixel ruler" },
+  { href: "/resources/solution/llms-txt-generator", label: "AI Crawler File Generator", desc: "Create an llms.txt file for AI crawlers" },
+  { href: "/resources/solution/serp-simulator", label: "SERP Snippet Preview", desc: "Preview how page titles and descriptions may appear" },
   { href: "/resources/solution/ai-search", label: "AI Search Visibility Audit", desc: "Benchmark citations in Perplexity & AI Overviews" },
 ];
 
 const USA_SOLUTIONS = [
-  { href: "/resources/solution/intake-assistant", label: "AI Legal Intake Assistant", badge: "Law Firm", desc: "24/7 lead qualification & instant case summaries" },
-  { href: "/resources/solution/case-calculator", label: "Lost Case Revenue Calculator", badge: "ROI", desc: "Quantify monthly lost revenue from missed calls" },
-  { href: "/resources/solution/keyword-research", label: "State Legal Keyword Intelligence", desc: "Practice area search volume across 50 US states" },
-  { href: "/resources/solution/usa#playbooks", label: "Law Firm GBP Reinstatement", desc: "Single-appeal packet & virtual office audit" },
+  { href: "/resources/solution/intake-assistant", label: "AI Legal Intake Assistant", desc: "24/7 lead qualification and instant case summaries" },
+  { href: "/resources/solution/case-calculator", label: "Lost Case Revenue Calculator", desc: "Estimate revenue lost through missed calls" },
+  { href: "/resources/solution/keyword-research", label: "Legal Keyword Research by State", desc: "Practice area search demand across the U.S." },
+  { href: "/resources/solution/usa#playbooks", label: "Google Business Profile Reinstatement", desc: "Appeal guidance and virtual office review" },
   { href: "/services/local-seo/google-business-profile-suspended", label: "Google Business Profile Recovery", desc: "Direct assistance for suspended business listings" },
 ];
 
 const INTERNATIONAL_RESOURCES = [
-  { href: "/resources/news", label: "Industry News Desk", badge: "Live", desc: "Dated & verified Google core & spam updates" },
-  { href: "/resources/forum", label: "SEO Discussion Forum", badge: "Community", desc: "Practitioner Q&A and technical benchmarks" },
-  { href: "/resources/learning-hub", label: "SEO Learning Hub", desc: "Masterclasses for Core SEO, Shopify & WP" },
+  { href: "/resources/forum", label: "SEO Community", desc: "Questions, answers and practitioner discussions" },
+  { href: "/resources/learning-hub", label: "SEO Learning Guides", desc: "Practical guides for SEO, Shopify and WordPress" },
 ];
 
 const USA_RESOURCES = [
-  { href: "/resources/news/usa", label: "USA News Engine", badge: "US Radar", desc: "State-level Map Pack shifts & localized volatility" },
-  { href: "/resources/forum/usa", label: "USA Discussion Boards", desc: "State & metro practitioner discussions" },
-  { href: "/resources/learning-hub/usa", label: "USA Learning Hub Playbooks", desc: "Local 3-Pack domination & legal strategies" },
+  { href: "/resources/forum/usa", label: "U.S. SEO Community", desc: "Discussions for U.S. cities and regions" },
+  { href: "/resources/learning-hub/usa", label: "U.S. SEO Guides", desc: "Local and legal SEO strategies" },
 ];
 
 const PRACTITIONER_VAULTS = [
@@ -167,7 +156,7 @@ const PRACTITIONER_VAULTS = [
   { href: "/resources/law-firm-seo-audit-checklist", label: "Law Firm SEO Checklist" },
   { href: "/resources/google-business-profile-checklist", label: "Google Business Profile Checklist" },
   { href: "/resources/local-seo-tips", label: "Local SEO Field Guide" },
-  { href: "/guides/ecommerce-indexing-playbook.pdf", label: "35K Product Indexing Playbook" },
+  { href: "/guides/ecommerce-indexing-playbook.pdf", label: "Ecommerce Indexing Guide" },
 ];
  
 export default function Nav() {
@@ -358,14 +347,14 @@ export default function Nav() {
                               <div>
                                 <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
                                   <div className="text-[11px] font-black uppercase tracking-wider text-neutral-900">
-                                    LEGAL MARKETING
+                                    LAW FIRM SEO
                                   </div>
                                   <Link
                                     href="/services/law-firm-seo"
                                     onClick={() => setActiveDropdown(null)}
                                     className="text-[10px] font-bold text-neutral-900 hover:text-emerald-700 hover:underline"
                                   >
-                                    All Practices →
+                                    View all →
                                   </Link>
                                 </div>
                                 <div className="space-y-1">
@@ -390,14 +379,14 @@ export default function Nav() {
                               <div className="pl-6">
                                 <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
                                   <div className="text-[11px] font-black uppercase tracking-wider text-neutral-900">
-                                    ECOMMERCE SCALING
+                                    ECOMMERCE SEO
                                   </div>
                                   <Link
                                     href="/services/ecommerce-seo"
                                     onClick={() => setActiveDropdown(null)}
                                     className="text-[10px] font-bold text-neutral-900 hover:text-emerald-700 hover:underline"
                                   >
-                                    All Stores →
+                                    View all →
                                   </Link>
                                 </div>
                                 <div className="space-y-1">
@@ -422,14 +411,14 @@ export default function Nav() {
                               <div className="pl-6">
                                 <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
                                   <div className="text-[11px] font-black uppercase tracking-wider text-neutral-900">
-                                    LOCAL BUSINESS &amp; GBP
+                                    LOCAL SEO
                                   </div>
                                   <Link
                                     href="/services/local-seo"
                                     onClick={() => setActiveDropdown(null)}
                                     className="text-[10px] font-bold text-neutral-900 hover:text-emerald-700 hover:underline"
                                   >
-                                    All Local →
+                                    View all →
                                   </Link>
                                 </div>
                                 <div className="space-y-1">
@@ -458,7 +447,7 @@ export default function Nav() {
                                   INCLUDED IN ALL PLANS
                                 </span>
                                 <span className="text-xs text-slate-600">
-                                  Next.js Performance Core &amp; AI Search (GEO / AEO)
+                                  Technical SEO &amp; AI search foundations
                                 </span>
                               </div>
                               <Link
@@ -466,7 +455,7 @@ export default function Nav() {
                                 onClick={() => setActiveDropdown(null)}
                                 className="text-xs font-bold text-neutral-950 hover:text-emerald-700 hover:underline"
                               >
-                                Explore AI Mode &amp; Answer Engines →
+                                Learn about AI search →
                               </Link>
                             </div>
                           </div>
@@ -485,14 +474,14 @@ export default function Nav() {
                               <div>
                                 <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
                                   <div className="text-xs font-bold uppercase tracking-wider text-neutral-900">
-                                    GLOBAL CAPABILITIES
+                                    SEO TOOLS &amp; GUIDES
                                   </div>
                                   <Link
                                     href="/resources/solution"
                                     onClick={() => setActiveDropdown(null)}
                                     className="text-[11px] font-bold text-neutral-900 hover:text-emerald-700 hover:underline"
                                   >
-                                    Explore All Solutions →
+                                    Explore all tools →
                                   </Link>
                                 </div>
                                 <div className="space-y-1.5">
@@ -521,14 +510,14 @@ export default function Nav() {
                               <div className="pl-6">
                                 <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
                                   <div className="text-xs font-bold uppercase tracking-wider text-neutral-900">
-                                    UNITED STATES MARKET
+                                    U.S. BUSINESS TOOLS
                                   </div>
                                   <Link
                                     href="/resources/solution/usa"
                                     onClick={() => setActiveDropdown(null)}
                                     className="text-[11px] font-bold text-neutral-900 hover:text-emerald-700 hover:underline"
                                   >
-                                    View USA Dashboard →
+                                    View all U.S. tools →
                                   </Link>
                                 </div>
                                 <div className="space-y-1.5">
@@ -556,14 +545,14 @@ export default function Nav() {
 
                             {/* Footer link */}
                             <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                              <span className="text-[#6c727f]">Diagnostic engineering suites &amp; practice-area recovery frameworks</span>
+                              <span className="text-[#6c727f]">Tools and practical resources to support your SEO work</span>
                               <div className="flex items-center gap-3">
                                 <Link
                                   href="/resources/solution"
                                   onClick={() => setActiveDropdown(null)}
                                   className="font-bold text-neutral-950 hover:underline"
                                 >
-                                  International Library →
+                                  All SEO tools →
                                 </Link>
                                 <span className="text-slate-300">·</span>
                                 <Link
@@ -571,7 +560,7 @@ export default function Nav() {
                                   onClick={() => setActiveDropdown(null)}
                                   className="font-bold text-neutral-950 hover:underline"
                                 >
-                                  USA Dashboard →
+                                  U.S. tools →
                                 </Link>
                               </div>
                             </div>
@@ -586,22 +575,22 @@ export default function Nav() {
                           }`}
                         >
                           <div className="rounded-xl border border-slate-200 bg-white p-2 shadow-xl">
-                            {/* All Newsroom updates header link */}
+                            {/* News overview link */}
                             <Link
                               href="/resources/news"
                               onClick={() => setActiveDropdown(null)}
                               className="group flex items-center justify-between rounded-lg px-3 py-2 text-sm font-bold text-neutral-900 transition-colors hover:bg-slate-50 hover:text-emerald-700"
                             >
-                              <span>All Newsroom Updates</span>
+                              <span>Latest SEO news</span>
                               <span className="text-xs font-semibold text-emerald-700 group-hover:underline">
-                                View Hub →
+                                All news →
                               </span>
                             </Link>
 
                             <div className="my-1.5 border-t border-slate-100" />
 
                             <div className="px-3 pb-1 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
-                              Categories
+                              Browse topics
                             </div>
 
                             {/* Vertical Category List */}
@@ -614,9 +603,6 @@ export default function Nav() {
                                   className="group flex items-center justify-between rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-neutral-950"
                                 >
                                   <span>{item.label}</span>
-                                  <span className="rounded-full border border-slate-200 bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold text-neutral-700 group-hover:border-slate-300">
-                                    {item.badge}
-                                  </span>
                                 </Link>
                               ))}
                             </div>
@@ -635,7 +621,7 @@ export default function Nav() {
                               {/* Column 1: International */}
                               <div>
                                 <div className="pb-3 text-xs font-bold uppercase tracking-wider text-neutral-900 border-b border-slate-100 mb-3">
-                                  GLOBAL RESEARCH &amp; LEARNING
+                                  LEARN &amp; DISCUSS
                                 </div>
                                 <div className="space-y-2">
                                   {INTERNATIONAL_RESOURCES.map((item) => (
@@ -662,7 +648,7 @@ export default function Nav() {
                               {/* Column 2: USA-Centric */}
                               <div className="pl-6">
                                 <div className="pb-3 text-xs font-bold uppercase tracking-wider text-neutral-900 border-b border-slate-100 mb-3">
-                                  UNITED STATES REGIONAL
+                                  U.S. RESOURCES
                                 </div>
                                 <div className="space-y-2">
                                   {USA_RESOURCES.map((item) => (
@@ -689,7 +675,7 @@ export default function Nav() {
                               {/* Column 3: Practitioner Vaults & Checklists */}
                               <div className="pl-6">
                                 <div className="pb-3 text-xs font-bold uppercase tracking-wider text-neutral-900 border-b border-slate-100 mb-3">
-                                  ENGINEERING CHECKLISTS &amp; REPO
+                                  CHECKLISTS &amp; GUIDES
                                 </div>
                                 <div className="space-y-1">
                                   {PRACTITIONER_VAULTS.map((item) => (
@@ -708,7 +694,7 @@ export default function Nav() {
 
                             {/* Footer Hub Link inside Mega Menu */}
                             <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                              <span className="text-[#6c727f]">Practitioner checklists, regex libraries, and editorial insights</span>
+                              <span className="text-[#6c727f]">Guides, checklists, news and community resources</span>
                               <Link
                                 href="/resources"
                                 onClick={() => setActiveDropdown(null)}
@@ -836,10 +822,10 @@ export default function Nav() {
                     {link.hasDropdown && (
                       link.label === "Services" ? (
                         <div className="ml-4 mt-2 space-y-4 border-l border-slate-200 pl-3">
-                          {/* Legal Marketing */}
+                          {/* Law Firm SEO */}
                           <div>
                             <span className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
-                              LEGAL MARKETING (LAW FIRMS)
+                              LAW FIRM SEO
                             </span>
                             <div className="mt-1.5 space-y-1">
                               {LAW_FIRM_ITEMS.map((item) => (
@@ -859,10 +845,10 @@ export default function Nav() {
                             </div>
                           </div>
 
-                          {/* Revenue Scaling */}
+                          {/* Ecommerce SEO */}
                           <div>
                             <span className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
-                              REVENUE SCALING (eCOMMERCE)
+                              ECOMMERCE SEO
                             </span>
                             <div className="mt-1.5 space-y-1">
                               {ECOMMERCE_ITEMS.map((item) => (
@@ -882,10 +868,10 @@ export default function Nav() {
                             </div>
                           </div>
 
-                          {/* Local Targeting */}
+                          {/* Local SEO */}
                           <div>
                             <span className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
-                              LOCAL TARGETING (CONTRACTORS &amp; BIZ)
+                              LOCAL SEO
                             </span>
                             <div className="mt-1.5 space-y-1">
                               {LOCAL_TARGETING_ITEMS.map((item) => (
@@ -905,17 +891,17 @@ export default function Nav() {
                             </div>
                           </div>
 
-                          {/* Radar Tech Core */}
+                          {/* Included in every plan */}
                           <div className="rounded-lg bg-neutral-950 px-3 py-2">
                             <span className="block text-[9px] font-bold uppercase tracking-widest text-neutral-400 mb-1">
-                              RADAR TECH CORE
+                              INCLUDED WITH EVERY PLAN
                             </span>
                             <Link
                               href="/resources/solution/ai-search"
                               onClick={() => setIsMobileMenuOpen(false)}
                               className="text-xs font-bold text-white hover:text-emerald-300"
                             >
-                              AI Search (GEO &amp; AEO) Included In Every Plan →
+                              AI search foundations →
                             </Link>
                           </div>
                         </div>
@@ -924,14 +910,14 @@ export default function Nav() {
                           <div>
                             <div className="flex items-center justify-between py-1">
                               <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
-                                GLOBAL CAPABILITIES
+                                SEO TOOLS &amp; GUIDES
                               </span>
                               <Link
                                 href="/resources/solution"
                                 onClick={() => setIsMobileMenuOpen(false)}
                                 className="text-[11px] font-bold text-neutral-900 underline"
                               >
-                                View Hub →
+                                All tools →
                               </Link>
                             </div>
                             <div className="mt-1 space-y-1">
@@ -956,14 +942,14 @@ export default function Nav() {
                           <div>
                             <div className="flex items-center justify-between py-1">
                               <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
-                                UNITED STATES MARKET
+                                U.S. BUSINESS TOOLS
                               </span>
                               <Link
                                 href="/resources/solution/usa"
                                 onClick={() => setIsMobileMenuOpen(false)}
                                 className="text-[11px] font-bold text-neutral-900 underline"
                               >
-                                View Hub →
+                                U.S. tools →
                               </Link>
                             </div>
                             <div className="mt-1 space-y-1">
@@ -992,9 +978,9 @@ export default function Nav() {
                             onClick={() => setIsMobileMenuOpen(false)}
                             className="flex items-center justify-between py-1 text-sm font-bold text-neutral-900 hover:text-emerald-700"
                           >
-                            <span>All Newsroom Updates</span>
+                            <span>Latest SEO news</span>
                             <span className="text-xs font-semibold text-emerald-700 underline">
-                              View Hub →
+                              All news →
                             </span>
                           </Link>
                           {NEWS_DROPDOWN_ITEMS.map((item) => (
@@ -1005,9 +991,6 @@ export default function Nav() {
                               className="flex items-center justify-between py-1 text-sm text-slate-700 hover:text-neutral-950"
                             >
                               <span>{item.label}</span>
-                              <span className="rounded-full border border-slate-200 bg-slate-100 px-1.5 py-0.2 text-[9px] font-bold text-neutral-700">
-                                {item.badge}
-                              </span>
                             </Link>
                           ))}
                         </div>
@@ -1015,7 +998,7 @@ export default function Nav() {
                         <div className="ml-4 mt-2 space-y-3 border-l border-slate-200 pl-3">
                           <div>
                             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
-                              GLOBAL RESEARCH &amp; LEARNING
+                              LEARN &amp; DISCUSS
                             </span>
                             <div className="mt-1 space-y-1">
                               {INTERNATIONAL_RESOURCES.map((item) => (
@@ -1038,7 +1021,7 @@ export default function Nav() {
 
                           <div>
                             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
-                              UNITED STATES REGIONAL
+                              U.S. RESOURCES
                             </span>
                             <div className="mt-1 space-y-1">
                               {USA_RESOURCES.map((item) => (
@@ -1061,7 +1044,7 @@ export default function Nav() {
 
                           <div>
                             <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
-                              ENGINEERING CHECKLISTS &amp; REPO
+                              CHECKLISTS &amp; GUIDES
                             </span>
                             <div className="mt-1 space-y-1">
                               {PRACTITIONER_VAULTS.map((item) => (
