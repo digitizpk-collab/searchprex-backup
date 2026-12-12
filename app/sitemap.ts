@@ -80,6 +80,7 @@ const STATIC_ROUTES: Array<{ path: string; priority: number; changeFrequency: En
   { path: "/resources/google-business-profile-checklist", priority: 0.7, changeFrequency: "monthly" },
   { path: "/resources/woocommerce-seo-checklist", priority: 0.7, changeFrequency: "monthly" },
   { path: "/resources/technical-seo-checklist", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/resources/ecommerce-indexing-playbook", priority: 0.8, changeFrequency: "monthly" },
   { path: "/services/local-seo", priority: 0.8, changeFrequency: "monthly" },
   { path: "/services/local-seo/google-business-profile-optimization", priority: 0.8, changeFrequency: "monthly" },
   { path: "/services/local-seo/google-business-profile-suspended", priority: 0.7, changeFrequency: "monthly" },

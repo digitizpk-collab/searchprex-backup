@@ -4,8 +4,8 @@
 // Assembled from components/layout primitives. The local GREEN/GREEN_DARK/PURPLE
 // theme block is gone — green now means "verified/live" only, and actions use
 // the brand primary like the rest of the site.
-//
-// Copy is unchanged from the previous version.
+// Resource routes are grouped here so visitors can choose a hub before opening
+// individual checklists and playbooks.
 
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -34,43 +34,50 @@ type ResourceCard = {
   cta?: string;
 };
 
-const hardcodedCategories: ResourceCard[] = [
+const hubCards = [
   {
-    id: "hc-solutions",
+    id: "news",
+    icon: Newspaper,
+    title: "SEO News & Market Updates",
+    desc: "Sourced updates and practical analysis of changes affecting search, ecommerce, local businesses, and law firms.",
+    href: "/resources/news",
+    linkLabel: "Browse international news",
+    usaHref: "/resources/news/usa",
+    usaLabel: "US news",
+  },
+  {
+    id: "solutions",
     icon: Wrench,
-    title: "SEO Issues & Solutions Library",
-    desc: "Production-ready diagnostic playbooks and code fixes for Google Search Console indexing drops, Law Firm GBP suspensions, Shopify Liquid canonical loops, and WooCommerce Core Web Vitals.",
-    status: "live",
+    title: "Issues, Solutions & Free Tools",
+    desc: "Find diagnostic tools and step-by-step fixes for indexing, technical SEO, local search, and ecommerce problems.",
     href: "/resources/solution",
-    cta: "Explore solutions library",
+    linkLabel: "Explore solutions",
+    usaHref: "/resources/solution/usa",
+    usaLabel: "US solutions dashboard",
   },
   {
-    id: "hc-solutions-usa",
-    icon: Wrench,
-    title: "USA Solutions & Law Firm Dashboard",
-    desc: "USA-focused growth utilities: AI Legal Intake Assistant for law firms, Lost Case Value Calculator, and state-level keyword intelligence across all 50 states.",
-    status: "live",
-    href: "/resources/solution/usa",
-    cta: "Open USA dashboard",
-  },
-  {
-    id: "hc-learning-hub",
-    icon: GraduationCap,
-    title: "SEO Learning Hub & 20-Module Playbooks",
-    desc: "Structured engineering curriculum and interactive readiness checklists across Core SEO, Law Firm SEO, Ecommerce Store SEO, Shopify Store SEO, and WordPress SEO.",
-    status: "live",
-    href: "/resources/learning-hub",
-    cta: "Open learning hub",
-  },
-  {
-    id: "hc-discussions",
+    id: "forum",
     icon: BookOpen,
-    title: "SEO, Law Firm & US Regional Discussions",
-    desc: "Technical Q&A and community benchmark threads across Gemini 4 AI Mode, GBP Review Recency, Shopify OS 3.0 canonicals, and US Metro SERPs (Dallas, NY, CA, FL, AZ).",
-    status: "live",
+    title: "SEO Discussion Forum",
+    desc: "Explore practitioner questions and discussions across technical SEO, ecommerce, law firms, and local search.",
     href: "/resources/forum",
-    cta: "Join discussions",
+    linkLabel: "Browse discussions",
+    usaHref: "/resources/forum/usa",
+    usaLabel: "US discussion boards",
   },
+  {
+    id: "learning",
+    icon: GraduationCap,
+    title: "SEO Learning Hub",
+    desc: "Follow structured learning tracks and practical playbooks for technical, ecommerce, local, and law firm SEO.",
+    href: "/resources/learning-hub",
+    linkLabel: "Explore the learning hub",
+    usaHref: "/resources/learning-hub/usa",
+    usaLabel: "US playbooks",
+  },
+];
+
+const hardcodedCategories: ResourceCard[] = [
   {
     id: "hc-regex",
     icon: Terminal,
@@ -111,7 +118,7 @@ const hardcodedCategories: ResourceCard[] = [
     id: "hc-gbp",
     icon: MapPin,
     title: "Google Business Profile Checklist",
-    desc: "The local Map Pack optimization checklist for HVAC, roofing, legal and home service businesses: primary categories, suspension-safe setup, review velocity and local pages.",
+    desc: "The local Map Pack optimization checklist for HVAC, roofing, legal and home service businesses: primary categories, policy-aligned profile setup, review velocity and local pages.",
     status: "live",
     href: "/resources/google-business-profile-checklist",
     cta: "Open GBP checklist",
@@ -119,20 +126,11 @@ const hardcodedCategories: ResourceCard[] = [
   {
     id: "hc-playbook",
     icon: FileText,
-    title: "The 35,000-Product Indexing Playbook (PDF)",
+    title: "The 35,000-Product Indexing Playbook",
     desc: "The 8-step Search Console indexing recovery playbook behind SMK Store ($5,832 to $19,100/mo) and Michigan Sports & Outdoor (~3,000 to 11,549 indexed pages). Instant PDF.",
     status: "live",
-    href: "/guides/ecommerce-indexing-playbook.pdf",
-    cta: "Download PDF playbook",
-  },
-  {
-    id: "hc-4",
-    icon: Newspaper,
-    title: "Latest SEO & Google Update News",
-    desc: "Curated, plain-English breakdowns of Google core updates, algorithm shifts, and AI-search changes that affect your site.",
-    status: "live",
-    href: "/resources/news",
-    cta: "Browse news",
+    href: "/resources/ecommerce-indexing-playbook",
+    cta: "Read the eight-step guide",
   },
 ];
 
@@ -246,16 +244,49 @@ export default function ResourcesPageComponent({ initialResources = [] }: { init
       <PageHero
         centered
         eyebrow="Free Resources · No Signup"
-        title={<>SEO Checklists, Playbooks &amp; <Accent>Insights</Accent></>}
-        subtitle="Practitioner audit checklists, Google Search Console regex vaults, indexing playbooks, and curated industry news — built from real client campaigns, completely ungated."
+        title={<>SEO Resources, Checklists &amp; <Accent>Playbooks</Accent></>}
+        subtitle="Find practical SEO news, diagnostic tools, learning tracks, discussion boards, and ungated checklists built around real search problems."
       />
 
-      {/* ── 1. CHECKLISTS, REGEX VAULT & PLAYBOOKS ── */}
+      {/* ── RESOURCE HUBS ── */}
       <Section width="narrow">
         <SectionHeading
-          eyebrow="Checklists, Playbooks & Vaults"
-          title="Step-by-step SEO Audit Checklists & GSC Regex Vault"
-          subtitle="Run the exact audits and Search Console regex filters we use on law firms, 35,000-product ecommerce catalogues, and local service businesses."
+          eyebrow="Explore by need"
+          title="Browse the resource hubs"
+          subtitle="Start with the kind of help you need, then choose the international or US-focused section."
+        />
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          {hubCards.map((hub) => {
+            const Icon = hub.icon;
+            return (
+              <motion.div key={hub.id} variants={fadeUp}>
+                <div className={`h-full ${radius.card} border bg-white p-6`} style={{ borderColor: color.border }}>
+                  <span className={`mb-4 flex h-11 w-11 items-center justify-center ${radius.chip}`} style={{ background: color.primarySoft }}>
+                    <Icon className="h-5 w-5" style={{ color: color.primary }} aria-hidden />
+                  </span>
+                  <h2 className={`${heading.h4} mb-2`} style={{ color: color.ink }}>{hub.title}</h2>
+                  <p className={text.small} style={{ color: color.muted }}>{hub.desc}</p>
+                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
+                    <Link href={hub.href} className="inline-flex items-center gap-1.5 hover:underline" style={{ color: color.primary }}>
+                      {hub.linkLabel} <ArrowRight className="h-4 w-4" aria-hidden />
+                    </Link>
+                    <Link href={hub.usaHref} className="text-slate-600 hover:text-neutral-950 hover:underline">
+                      {hub.usaLabel} →
+                    </Link>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+      </Section>
+
+      {/* ── PRACTITIONER CHECKLISTS, VAULTS & PLAYBOOKS ── */}
+      <Section width="narrow">
+        <SectionHeading
+          eyebrow="Practitioner resources"
+          title="Checklists, code libraries & playbooks"
+          subtitle="Use these ungated resources to work through technical, ecommerce, local, and law firm SEO issues step by step."
         />
         <motion.div className="mt-8" variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true }}>
           <CardGrid variant="cards" columns={2}>

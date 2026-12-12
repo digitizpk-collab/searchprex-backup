@@ -50,8 +50,8 @@ const SERVICES: Array<[string, string, string]> = [
 
 const PLATFORM_HUBS: Array<[string, string, string]> = [
   ["01. SEO & Industry News Desk", "/resources/news", "Dated, source-verified coverage across Core SEO News, Law Firm SEO News, Ecommerce Store SEO News, Shopify Store News, WordPress News, AI Visibility News, and USA Search News."],
-  ["02. SEO, Industry & US Regional Discussion Forum", "/resources/discussions", "Open technical Q&A and community discussion threads across SEO, Law Firms, Ecommerce, Shopify, WordPress, AI Search, and US regional markets (New York, Texas, California, Dallas, Orlando, Arizona)."],
-  ["03. SEO & Platform Issues & Solutions Library", "/resources/solutions", "Root-cause diagnostics and production-ready code fixes for Google Search Console indexing errors, Law Firm GBP suspensions, Ecommerce faceted navigation, Shopify Liquid canonicalization, and WordPress Core Web Vitals."],
+  ["02. SEO, Industry & US Regional Discussion Forum", "/resources/forum", "Open technical Q&A and community discussion threads across SEO, Law Firms, Ecommerce, Shopify, WordPress, AI Search, and US regional markets (New York, Texas, California, Dallas, Orlando, Arizona)."],
+  ["03. SEO & Platform Issues & Solutions Library", "/resources/solution", "Root-cause diagnostics and production-ready code fixes for Google Search Console indexing errors, Law Firm GBP suspensions, Ecommerce faceted navigation, Shopify Liquid canonicalization, and WordPress Core Web Vitals."],
   ["04. SEO Learning Hub & Industry Playbooks", "/resources/learning-hub", "Structured 20-module curriculum and interactive readiness checklists across Core SEO, Law Firm SEO, Ecommerce Store SEO, Shopify Store SEO, and WordPress SEO."],
 ];
 
@@ -62,6 +62,7 @@ const CHECKLISTS_AND_RESOURCES: Array<[string, string, string]> = [
   ["WooCommerce & Ecommerce SEO Checklist", "/resources/woocommerce-seo-checklist", "Technical and on-page checklist for WooCommerce and online stores."],
   ["Google Business Profile Optimization Checklist", "/resources/google-business-profile-checklist", "Step-by-step local Map Pack and GBP verification checklist."],
   ["Google Search Console Regex Library", "/resources/gsc-regex-library", "Copy-paste RE2 regular expressions for filtering Search Console queries and URLs."],
+  ["35,000-Product Ecommerce Indexing Playbook", "/resources/ecommerce-indexing-playbook", "Free eight-step indexing guide based on two WooCommerce case studies, with dated Search Console and store-dashboard evidence; includes the PDF version."],
   ["Case Studies", "/case-studies", "Client results with the period and source of each figure."],
   ["SEO Blog & Deep-Dive Guides", "/blog", "In-depth guides on law firm, ecommerce, local, technical, and AI search SEO."],
   ["Free SEO Audit", "/free-audit", "Request a founder-reviewed technical and growth SEO audit of your site."],
@@ -73,14 +74,14 @@ const CHECKLISTS_AND_RESOURCES: Array<[string, string, string]> = [
 ];
 
 const FREE_TOOLS: Array<[string, string, string]> = [
-  ["All Free SEO Tools", "/tools", "Interactive technical SEO, SERP, and schema utilities built by SearchPrex."],
-  ["Live Google SERP Checker", "/tools/serp-checker", "Check real-time Google search rankings by location and device."],
-  ["llms.txt & AI Bot Generator", "/tools/llms-txt-generator", "Generate compliant llms.txt files and AI crawler directives for GPTBot, PerplexityBot, ClaudeBot, and Google-Extended."],
-  ["Schema Markup Generator", "/tools/schema-generator", "Generate validated JSON-LD structured data for LocalBusiness, LegalService, Product, FAQPage, and Article."],
-  ["Google SERP Simulator", "/tools/serp-simulator", "Preview desktop and mobile Google title tags and meta descriptions by pixel width."],
-  ["Law Firm Keyword Research Tool", "/tools/keyword-research", "Explore high-intent legal practice-area and city keyword combinations."],
-  ["AI Legal Intake Assistant", "/intake-assistant", "Interactive AI intake workflow demo for law firms."],
-  ["Law Firm Lost Case Calculator", "/case-calculator", "Estimate missed case revenue from uncaptured local Map Pack and organic legal search demand."],
+  ["All Free SEO Tools", "/resources/solution", "Interactive technical SEO, SERP, and schema utilities built by SearchPrex."],
+  ["Live Google SERP Checker", "/resources/solution/serp-checker", "Check Google search rankings by location and device."],
+  ["llms.txt & AI Bot Generator", "/resources/solution/llms-txt-generator", "Generate llms.txt files and AI crawler directives for GPTBot, PerplexityBot, ClaudeBot, and Google-Extended."],
+  ["Schema Markup Generator", "/resources/solution/schema-generator", "Generate JSON-LD structured data for LocalBusiness, LegalService, Product, FAQPage, and Article."],
+  ["Google SERP Simulator", "/resources/solution/serp-simulator", "Preview desktop and mobile Google title tags and meta descriptions by pixel width."],
+  ["Law Firm Keyword Research Tool", "/resources/solution/keyword-research", "Explore high-intent legal practice-area and city keyword combinations."],
+  ["AI Legal Intake Assistant", "/resources/solution/intake-assistant", "Interactive AI intake workflow demo for law firms."],
+  ["Law Firm Lost Case Calculator", "/resources/solution/case-calculator", "Estimate missed case revenue from uncaptured local Map Pack and organic legal search demand."],
 ];
 
 function locationLines(): string[] {

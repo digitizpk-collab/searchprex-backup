@@ -1,5 +1,4 @@
 "use client";
- 
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X, ChevronDown } from "lucide-react";
@@ -21,6 +20,7 @@ const navLinks: NavLink[] = [
       { href: "/services/technical-seo", label: "Technical SEO" },
     ],
   },
+  { href: "/locations", label: "Locations" },
   {
     href: "/about",
     label: "About",
@@ -34,34 +34,20 @@ const navLinks: NavLink[] = [
   {
     href: "/case-studies",
     label: "Case Studies",
-    hasDropdown: true,
-    dropdownItems: [
-      { href: "/case-studies",     label: "Featured Case Studies" },
-      { href: "/case-studies", label: "All Case Studies" },
-    ],
   },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/blog", label: "Blog" },
   {
     href: "/resources",
     label: "Resources",
     hasDropdown: true,
     dropdownItems: [
-      { href: "/resources",      label: "All Resources" },
-      { href: "/blog",           label: "Blog" },
-      { href: "/resources/news", label: "News" },
-    ],
-  },
-    {
-    href: "/tools",
-    label: "Solutions",
-    hasDropdown: true,
-    dropdownItems: [
-      { href: "/intake-assistant",      label: "AI Intake Assistant", badge: "New" },
-      { href: "/case-calculator",       label: "Lost Case Calculator" },
-      { href: "/law-firm-scorecard",    label: "Law Firm Scorecard" },
-      { href: "/ai-search",             label: "AI Search" },
-      { href: "/content-generator",     label: "AI Content Suite" },
-      { href: "/tools/keyword-research",           label: "AI Keyword Research" },
-      { href: "/tools",                 label: "All Tools" },
+      { href: "/resources", label: "All Resources" },
+      { href: "/resources/news", label: "SEO News" },
+      { href: "/resources/solution", label: "Solutions & Free Tools" },
+      { href: "/resources/forum", label: "Discussion Forum" },
+      { href: "/resources/learning-hub", label: "Learning Hub" },
+      { href: "/resources/technical-seo-checklist", label: "Checklists & Libraries" },
     ],
   },
 ];
@@ -96,7 +82,7 @@ export default function Nav() {
             </Link>
  
             {/* Desktop links */}
-            <div className="hidden items-center gap-6 lg:flex">
+            <div className="hidden items-center gap-4 xl:flex 2xl:gap-6">
               {navLinks.map((link) => (
                 <div
                   key={link.href}
@@ -140,7 +126,7 @@ export default function Nav() {
             </div>
  
             {/* Desktop right */}
-            <div className="hidden items-center gap-2 lg:flex">
+            <div className="hidden items-center gap-2 xl:flex">
  
               <Link
                 href="/login"
@@ -177,7 +163,7 @@ export default function Nav() {
             {/* Mobile hamburger */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="rounded-lg p-2 text-[#374151] transition-colors hover:bg-slate-50 lg:hidden"
+              className="rounded-lg p-2 text-[#374151] transition-colors hover:bg-slate-50 xl:hidden"
               aria-label="Toggle menu"
             >
               {isMobileMenuOpen
@@ -194,7 +180,7 @@ export default function Nav() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="overflow-hidden bg-white shadow-lg lg:hidden"
+              className="overflow-hidden bg-white shadow-lg xl:hidden"
             >
               <div className="space-y-1 px-4 pb-6 pt-3">
                 {navLinks.map((link) => (
@@ -269,4 +255,3 @@ export default function Nav() {
     </>
   );
 }
- 

@@ -16,6 +16,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFImage, type PDFPage } from "pdf-lib";
+import { PLAYBOOK_EVIDENCE, PLAYBOOK_STEPS } from "@/lib/ecommerce-indexing-playbook";
 
 export const dynamic = "force-static";
 
@@ -61,112 +62,7 @@ function wrap(font: PDFFont, text: string, size: number, width: number): string[
   return lines;
 }
 
-// ── Content ────────────────────────────────────────────────────────────────
-
-const STEPS: Array<{ title: string; why: string; do: string[] }> = [
-  {
-    title: "Diagnose it in Search Console first",
-    why: "Before changing anything, find out which pages Google is skipping and which templates they come from. Most large catalogues have one or two templates responsible for most of the problem.",
-    do: [
-      "Open Indexing > Pages. Note the counts for “Discovered – currently not indexed” (found, not yet crawled) and “Crawled – currently not indexed” (crawled, then left out).",
-      "Export the example URLs for each and group them by template: product, brand, category, tag, filter or search URLs.",
-      "Write down today's indexed-page count. Every later step is measured against it.",
-    ],
-  },
-  {
-    title: "Stop the crawl waste",
-    why: "Filter, sort, search and cart URLs multiply a catalogue many times over. Google spends its visits on them instead of the products that sell.",
-    do: [
-      "Keep sort, filter, search and add-to-cart parameters (on WooCommerce: ?orderby=, ?filter_…, ?s=, ?add-to-cart=) out of the crawl with robots.txt rules or by not linking them as crawlable URLs.",
-      "Point near-duplicate URLs at the version you want indexed with a canonical tag.",
-      "Do not block a page in robots.txt and also expect Google to see its noindex tag — a blocked page cannot be read, so the noindex is never seen.",
-    ],
-  },
-  {
-    title: "Make the sitemap tell the truth",
-    why: "A sitemap full of redirects, noindexed pages and duplicates teaches Google to trust it less.",
-    do: [
-      "List only canonical, indexable pages that return 200.",
-      "Split it by page type (products, brands, categories, posts) so the Pages report shows which type is failing.",
-      "Submit it in Search Console and re-check the submitted-versus-indexed numbers after each batch of fixes.",
-    ],
-  },
-  {
-    title: "Rewrite thin and duplicate copy — in batches",
-    why: "Manufacturer descriptions are shared by every dealer, and thin brand pages give Google nothing to rank. On both stores, thin and near-duplicate copy was a main reason pages were left out of the index.",
-    do: [
-      "Start with brand pages: one brand page links to many products, so each rewrite helps a whole group.",
-      "Then products that already earn impressions, then the rest. Keep specs from your product data; rewrite the description around what a buyer compares.",
-      "Publish in batches and re-measure the Pages report before the next one. On these stores the rewriting was done with SearchPrex's content autopilot (now part of NicheSEO Pro), batch by batch.",
-    ],
-  },
-  {
-    title: "Fix speed and structure at the template",
-    why: "A slow product template is slow on every product at once, and fixing it once fixes all of them.",
-    do: [
-      "Run a product, a category and a brand page through PageSpeed Insights on mobile and fix what the template causes: plugin scripts, oversized images, layout shift.",
-      "Make each template say clearly what the page is for: product name, key specs, price and availability visible without scrolling.",
-    ],
-  },
-  {
-    title: "Link the catalogue on purpose",
-    why: "Pages with no internal links pointing at them are the ones Google finds last and indexes least.",
-    do: [
-      "Link brands to their categories and best products, categories to brands, and products back to both.",
-      "Find orphan pages (in the sitemap, linked from nowhere) and give each at least one link from a related page.",
-    ],
-  },
-  {
-    title: "One clean set of structured data",
-    why: "Two plugins each printing their own Product markup is common, and conflicting markup is worse than none.",
-    do: [
-      "Output Product, Offer (price, availability) and BreadcrumbList from one source, matching what the page shows.",
-      "Check a few pages in Google's Rich Results Test after every theme or plugin change.",
-    ],
-  },
-  {
-    title: "Resubmit in batches, and verify",
-    why: "Indexing follows crawling. The job is to make the important pages easy to reach, then confirm they actually went in.",
-    do: [
-      "Use the updated sitemaps and internal links to bring Google back; use URL Inspection's “Request indexing” sparingly, for the most important pages.",
-      "Do not rely on the Indexing API for products: Google limits it to job postings and livestream events.",
-      "Check the Pages report weekly and keep a dated log. That log is what tells you which fix worked.",
-    ],
-  },
-];
-
-interface Shot {
-  file: string;
-  caption: string;
-}
-
-const SHOTS: Array<{ heading: string; text: string; shots: Shot[] }> = [
-  {
-    heading: "SMK Store — monthly net sales, April vs June 2026",
-    text: "A 35,000-product WooCommerce store. Net sales went from $5,832.02 in April to $19,100.71 in June 2026 (+227%). Top seller: 200 units, then 300. These are total store figures from the store's own dashboard, not split by country.",
-    shots: [
-      { file: "images/proof/smk-revenue-before-v2.png", caption: "April 2026 · net sales $5,832.02" },
-      { file: "images/proof/smk-revenue-after-v2.png", caption: "June 2026 · net sales $19,100.71" },
-    ],
-  },
-  {
-    heading: "Michigan Sports & Outdoor — the setback and the recovery",
-    text: "This store peaked in March 2026, then lost ground as pages dropped out of the index, to roughly 3,000 indexed pages. Repeating the steps above, batch by batch, brought it to 11,549 indexed pages by 25 July 2026 (3,723 of them newly indexed between 11 and 25 July). In the United States, clicks were 224 from 1 April to 12 June and 322 from 13 June to 29 August 2026, with CTR 3.7% then 5.1%.",
-    shots: [
-      { file: "images/proof/mso-gsc-indexing-full.png", caption: "Search Console page indexing · ~3,000 -> 11,549 (18 May - 25 Jul 2026)" },
-      { file: "images/clicks-comaprsion-after-run-mso-autopilot.PNG", caption: "US performance · 1 Apr - 12 Jun vs 13 Jun - 29 Aug 2026" },
-    ],
-  },
-  {
-    heading: "What the recovery did to MSO's store revenue",
-    text: "Net sales on the store's WooCommerce dashboard: $0.00 on 20 July 2026, $206.63 on 6 August, and $523.49 month to date on 25 September. Small numbers, honestly reported — the point is the direction once the pages were back in the index.",
-    shots: [
-      { file: "images/proof/mso-revenue-1-jul20-v2.png", caption: "20 Jul 2026 · $0.00 this month" },
-      { file: "images/proof/mso-revenue-2-aug06-v2.png", caption: "6 Aug 2026 · $206.63 this month" },
-      { file: "images/proof/mso-revenue-3-sep25-v2.png", caption: "25 Sep 2026 · $523.49 month to date" },
-    ],
-  },
-];
+// ── Content shared with the HTML companion ────────────────────────────────
 
 // ── Build ──────────────────────────────────────────────────────────────────
 
@@ -243,7 +139,7 @@ export async function GET() {
   newPage();
   text("THE STEPS, IN ORDER", { font: bold, size: 9, color: PURPLE });
   y -= 4;
-  STEPS.forEach((s, i) => {
+  PLAYBOOK_STEPS.forEach((s, i) => {
     ensure(70);
     y -= 6;
     text(`${i + 1}. ${s.title}`, { font: bold, size: 14, gap: 5 });
@@ -254,7 +150,7 @@ export async function GET() {
   });
 
   // Evidence
-  for (const block of SHOTS) {
+  for (const block of PLAYBOOK_EVIDENCE) {
     newPage();
     text("THE EVIDENCE", { font: bold, size: 9, color: GREEN });
     y -= 2;
