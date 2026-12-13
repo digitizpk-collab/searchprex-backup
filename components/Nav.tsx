@@ -226,7 +226,7 @@ export default function Nav() {
   return (
     <>
       {/* Same height as the announcement bar, so the bar never covers the top of a page. */}
-      {!showLocalSeoNewsSubscription ? <div aria-hidden className="h-8" /> : null}
+      {!showLocalSeoNewsSubscription ? <div aria-hidden className={showClevelandOffer ? "h-9" : "h-8"} /> : null}
       <header
         data-local-seo-news-header={showLocalSeoNewsSubscription ? "true" : undefined}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-md border-b ${
@@ -239,16 +239,29 @@ export default function Nav() {
             founder. Shown at the top of the page only, so it never sits over
             content while reading; the local news hub has its own bar. */}
         {!showLocalSeoNewsSubscription && !isScrolled && (
-          <div className="flex h-8 items-center justify-center whitespace-nowrap bg-neutral-950 px-4 text-[12px] font-semibold text-white sm:text-[13px]">
-            <span className="text-emerald-300">Free 7-day trial</span>
-            <span className="mx-2 text-white/40" aria-hidden>·</span>
-            <a href="https://wa.me/923059158010" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-emerald-200">
-              WhatsApp the founder
-            </a>
-            <span className="mx-2 hidden text-white/40 sm:inline" aria-hidden>·</span>
-            <a href="https://calendly.com/contact-searchprex/30min" target="_blank" rel="noopener noreferrer" className="hidden underline underline-offset-2 hover:text-emerald-200 sm:inline">
-              Book a 30-min call
-            </a>
+          <div
+            role={showClevelandOffer ? "region" : undefined}
+            aria-label={showClevelandOffer ? "Cleveland law firm offer" : undefined}
+            className={`flex items-center justify-center bg-neutral-950 px-2 text-[11px] font-semibold text-white sm:px-4 sm:text-[13px] ${showClevelandOffer ? "min-h-9" : "h-8"}`}
+          >
+            <div className="flex flex-nowrap items-center justify-center gap-x-2 whitespace-nowrap py-1 sm:gap-x-3">
+              <span className="text-emerald-300">Free 7-day trial</span>
+              {showClevelandOffer && <span className="hidden text-white/70 sm:inline">No card · No auto-charge</span>}
+              {showClevelandOffer && (
+                <a href="#cleveland-intake-efficiency" className="text-white underline underline-offset-2 hover:text-emerald-200">
+                  <span className="sm:hidden">Details</span>
+                  <span className="hidden sm:inline">See what&apos;s included</span>
+                </a>
+              )}
+              <a href="https://wa.me/923059158010" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-emerald-200">
+                <span className="sm:hidden">WhatsApp</span>
+                <span className="hidden sm:inline">WhatsApp the founder</span>
+              </a>
+              <a href="https://calendly.com/contact-searchprex/30min" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-emerald-200">
+                <span className="sm:hidden">Book a call</span>
+                <span className="hidden sm:inline">{showClevelandOffer ? "Book a free 30-min call" : "Book a 30-min call"}</span>
+              </a>
+            </div>
           </div>
         )}
         {showLocalSeoNewsSubscription && !isScrolled && (
@@ -256,36 +269,6 @@ export default function Nav() {
             <LocalSeoNewsSubscriptionBar />
           </div>
         )}
-        {showClevelandOffer && !isScrolled && (
-          <div
-            role="region"
-            aria-label="Cleveland law firm offer"
-            className="h-9 bg-neutral-900 text-white"
-          >
-            <div className="mx-auto flex h-full max-w-7xl items-center justify-center gap-3 px-3 text-xs sm:gap-5 sm:px-6">
-              <span className="font-semibold">7-Day Free Trial</span>
-              <span className="hidden text-white/75 sm:inline">No credit card · No auto-charge</span>
-              <a
-                href="#cleveland-trial"
-                className="font-bold text-white underline underline-offset-2 hover:text-slate-200"
-              >
-                <span className="sm:hidden">View trial</span>
-                <span className="hidden sm:inline">See what&apos;s included</span>
-              </a>
-              <a
-                href="https://calendly.com/contact-searchprex/30min"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Book a free 30-minute call with SearchPrex"
-                className="rounded-md bg-white px-2.5 py-1 font-bold text-neutral-950 hover:bg-slate-100 sm:px-3"
-              >
-                <span className="sm:hidden">Book a call</span>
-                <span className="hidden sm:inline">Book a free 30-min call</span>
-              </a>
-            </div>
-          </div>
-        )}
-
         {/* Main nav */}
         <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-20 items-center justify-between">

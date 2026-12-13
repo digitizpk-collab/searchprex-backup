@@ -13,6 +13,7 @@ import ClevelandCodeslociStickyBar from "./ClevelandCodeslociStickyBar";
 import ClevelandPracticeDesksGrid from "./ClevelandPracticeDesksGrid";
 import ClevelandCodeslociTrialCard from "./ClevelandCodeslociTrialCard";
 import ClevelandPracticeAreasStrip from "./ClevelandPracticeAreasStrip";
+import ClevelandAgencyGuide from "./ClevelandAgencyGuide";
 
 interface ClevelandWireframeViewProps {
   page: CityPage;
@@ -28,6 +29,7 @@ export default function ClevelandWireframeView({ page }: ClevelandWireframeViewP
       <ClevelandPracticeDesksGrid />
       <ClevelandCoverage />
       <LocationLocalCaseStudies page={page} showIndependentProfiles={false} />
+      <ClevelandAgencyGuide />
       <ClevelandFounderBio />
       <ClevelandPricingTiers />
       <ClevelandPpcVsSeoTable />
