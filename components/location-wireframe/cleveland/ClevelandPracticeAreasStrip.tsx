@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
-import Marquee from "@/components/Marquee";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const PARTNERS = [
   {
@@ -29,7 +29,7 @@ const PRACTICE_AREAS = [
 
 function PartnerCard({ partner }: { partner: (typeof PARTNERS)[number] }) {
   return (
-    <article className="flex w-[min(82vw,22rem)] shrink-0 items-center gap-4 rounded-2xl border border-white/20 bg-white px-5 py-4 text-slate-900 shadow-lg sm:w-[24rem] sm:px-6 sm:py-5">
+    <article className="flex w-full min-w-0 items-center gap-4 rounded-2xl border border-white/70 bg-white px-5 py-5 text-slate-900 shadow-lg sm:px-6 sm:py-6">
       <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-950 text-xl font-black text-white ring-1 ring-blue-900">
         {partner.mark}
       </span>
@@ -43,28 +43,49 @@ function PartnerCard({ partner }: { partner: (typeof PARTNERS)[number] }) {
 }
 
 export default function ClevelandPracticeAreasStrip() {
+  const partnerSliderRef = useRef<HTMLDivElement>(null);
+
+  const movePartnerSlider = (direction: -1 | 1) => {
+    const slider = partnerSliderRef.current;
+    if (!slider) return;
+    slider.scrollBy({ left: slider.clientWidth * direction, behavior: "smooth" });
+  };
+
   return (
     <section aria-labelledby="cleveland-partners-heading" className="overflow-hidden bg-slate-50 py-10 sm:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#0a285d] via-[#103d86] to-[#082454] py-9 text-white shadow-xl sm:py-12">
           <div className="px-5 text-center sm:px-8">
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-blue-200">Cleveland law firm intake solution</p>
-            <h2 id="cleveland-partners-heading" className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl">
+            <h2 id="cleveland-partners-heading" className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
               Built by SearchPrex, with specialist partners
             </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-blue-100 sm:text-base">
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base">
               SearchPrex shapes the local strategy for solo attorneys and law firms in Cleveland and Cuyahoga County. Codesloci and Mohsin Tech support the solution's technology and delivery.
             </p>
           </div>
 
-          <div className="mt-7 hidden sm:block">
-            <Marquee speed={32} fadeColor="#103d86" className="py-2">
-              {PARTNERS.map((partner) => <PartnerCard key={partner.name} partner={partner} />)}
-            </Marquee>
+          <div
+            ref={partnerSliderRef}
+            role="region"
+            aria-label="SearchPrex intake solution partners"
+            aria-roledescription="carousel"
+            className="mx-auto mt-7 flex max-w-5xl snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] sm:gap-4 sm:px-8 [&::-webkit-scrollbar]:hidden"
+          >
+            {PARTNERS.map((partner, index) => (
+              <div key={partner.name} role="group" aria-label={`${index + 1} of ${PARTNERS.length}`} aria-roledescription="slide" className="flex w-[min(86vw,31rem)] shrink-0 snap-center sm:w-[calc(50%-0.5rem)]">
+                <PartnerCard partner={partner} />
+              </div>
+            ))}
           </div>
-
-          <div className="mx-auto mt-7 grid max-w-3xl grid-cols-1 gap-3 px-4 sm:hidden">
-            {PARTNERS.map((partner) => <PartnerCard key={partner.name} partner={partner} />)}
+          <div className="mt-1 flex items-center justify-center gap-2 sm:hidden">
+            <button type="button" aria-label="Previous partner" onClick={() => movePartnerSlider(-1)} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/35 bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+            <span className="px-2 text-xs font-semibold text-white/90">Swipe to view both partners</span>
+            <button type="button" aria-label="Next partner" onClick={() => movePartnerSlider(1)} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/35 bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
           </div>
 
           <div className="mt-7 border-t border-white/15 px-5 pt-5 sm:px-8">

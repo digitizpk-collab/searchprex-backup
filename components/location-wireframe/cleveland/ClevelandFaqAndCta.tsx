@@ -60,7 +60,7 @@ export default function ClevelandFaqAndCta({ faqs }: { faqs: ClevelandFaq[] }) {
           <p className="inline-flex max-w-full items-center justify-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-200 sm:text-xs">
             Complimentary Cleveland SEO review
           </p>
-          <h2 className="mx-auto mt-4 max-w-2xl text-balance text-2xl font-black leading-tight tracking-tight sm:text-3xl md:text-4xl">
+          <h2 className="mx-auto mt-4 max-w-2xl text-balance text-2xl font-black leading-tight tracking-tight text-white sm:text-3xl md:text-4xl">
             See where your firm can improve local visibility
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-blue-100 sm:text-base">
