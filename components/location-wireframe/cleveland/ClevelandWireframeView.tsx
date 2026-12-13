@@ -23,8 +23,8 @@ export default function ClevelandWireframeView({ page }: ClevelandWireframeViewP
     <div className="w-full bg-white font-sans text-slate-900 selection:bg-neutral-900 selection:text-white">
       <ClevelandCodeslociStickyBar />
       <ClevelandHero />
-      <ClevelandPracticeAreasStrip />
       <ClevelandCodeslociTrialCard />
+      <ClevelandPracticeAreasStrip />
       <LocationLocalCaseStudies page={page} showIndependentProfiles={false} />
       <ClevelandFounderBio />
       <ClevelandPricingTiers />
