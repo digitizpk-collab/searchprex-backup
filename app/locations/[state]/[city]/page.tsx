@@ -222,7 +222,6 @@ export default async function CityPage({
         />
         <main>
           <ClevelandWireframeView page={page} />
-          <CityGbpChecklistStrip city={page.city} />
         </main>
       </>
     );

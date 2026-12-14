@@ -244,24 +244,29 @@ export default function Nav() {
             aria-label={showClevelandOffer ? "Cleveland law firm offer" : undefined}
             className={`flex items-center justify-center bg-neutral-950 px-2 text-[11px] font-semibold text-white sm:px-4 sm:text-[13px] ${showClevelandOffer ? "min-h-9" : "h-8"}`}
           >
-            <div className="flex flex-nowrap items-center justify-center gap-x-2 whitespace-nowrap py-1 sm:gap-x-3">
-              <span className="text-emerald-300">Free 7-day trial</span>
-              {showClevelandOffer && <span className="hidden text-white/70 sm:inline">No card · No auto-charge</span>}
-              {showClevelandOffer && (
-                <a href="#cleveland-intake-efficiency" className="text-white underline underline-offset-2 hover:text-emerald-200">
-                  <span className="sm:hidden">Details</span>
-                  <span className="hidden sm:inline">See what&apos;s included</span>
+            {showClevelandOffer ? (
+              <div className="flex flex-nowrap items-center justify-center gap-3 whitespace-nowrap py-1 sm:gap-5">
+                <a href="#cleveland-intake-efficiency" className="rounded-md bg-white px-3 py-1 font-extrabold text-blue-950 transition-colors hover:bg-blue-50">
+                  Get FREE Intake Efficiency Trial
                 </a>
-              )}
-              <a href="https://wa.me/923059158010" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-emerald-200">
-                <span className="sm:hidden">WhatsApp</span>
-                <span className="hidden sm:inline">WhatsApp the founder</span>
-              </a>
-              <a href="https://calendly.com/contact-searchprex/30min" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-emerald-200">
-                <span className="sm:hidden">Book a call</span>
-                <span className="hidden sm:inline">{showClevelandOffer ? "Book a free 30-min call" : "Book a 30-min call"}</span>
-              </a>
-            </div>
+                <a href="https://wa.me/923059158010" target="_blank" rel="noopener noreferrer" className="hidden underline underline-offset-2 hover:text-emerald-200 sm:inline">
+                  WhatsApp the founder
+                </a>
+                <a href="https://calendly.com/contact-searchprex/30min" target="_blank" rel="noopener noreferrer" className="hidden underline underline-offset-2 hover:text-emerald-200 sm:inline">
+                  Book a free 30-min call
+                </a>
+              </div>
+            ) : (
+              <div className="flex flex-nowrap items-center justify-center gap-x-2 whitespace-nowrap py-1 sm:gap-x-3">
+                <span className="text-emerald-300">Free 7-day trial</span>
+                <a href="https://wa.me/923059158010" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-emerald-200">
+                  WhatsApp the founder
+                </a>
+                <a href="https://calendly.com/contact-searchprex/30min" target="_blank" rel="noopener noreferrer" className="hidden underline underline-offset-2 hover:text-emerald-200 sm:inline">
+                  Book a 30-min call
+                </a>
+              </div>
+            )}
           </div>
         )}
         {showLocalSeoNewsSubscription && !isScrolled && (

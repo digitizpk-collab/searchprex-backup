@@ -53,7 +53,7 @@ export default function ClevelandCodeslociTrialCard() {
               A more reliable first response for Cleveland law firm enquiries.
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-blue-100 sm:text-lg">
-              SearchPrex designs the intake-efficiency solution for solo attorneys and law firms serving Cleveland and Cuyahoga County, with Codesloci as the intake-technology partner and Mohsin Tech handling the AI-based call-operator system. It brings paid leads, approved follow-up automation, and attorney visibility into one firm-defined workflow.
+              SearchPrex designs the intake-efficiency solution for solo attorneys and law firms serving Cleveland and Cuyahoga County, with Codesloci as the intake-technology partner and Alfa Tech supporting the AI-based call-operator system. It brings paid leads, approved follow-up automation, and attorney visibility into one firm-defined workflow.
             </p>
 
             <div className="mt-5 flex flex-wrap gap-2" aria-label="Cleveland and Cuyahoga County service-area examples">
@@ -65,11 +65,27 @@ export default function ClevelandCodeslociTrialCard() {
             </div>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a
+                href="https://codesloci.com/intakeefficiency/start-trial/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-300 px-6 py-3 text-sm font-extrabold text-blue-950 shadow-lg transition-colors hover:bg-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-900"
+              >
+                Get a free Intake Efficiency trial <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="https://youtu.be/ByAJNZVSAu4"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/40 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                Watch the intake demo
+              </a>
               <Link
                 href="#reality-check"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-extrabold text-blue-950 shadow-lg transition-colors hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-900"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-blue-950 transition-colors hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-900"
               >
-                Discuss your intake workflow <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Discuss your workflow <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <p className="flex items-center gap-2 text-sm font-medium text-blue-100">
                 <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -106,7 +122,7 @@ export default function ClevelandCodeslociTrialCard() {
               </div>
               <div className="rounded-xl bg-slate-50 p-3 sm:col-span-2">
                 <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">AI call-operator partner</p>
-                <p className="mt-1 text-sm font-extrabold text-slate-900">Mohsin Tech</p>
+                <p className="mt-1 text-sm font-extrabold text-slate-900">Alfa Tech</p>
               </div>
             </div>
             <p className="mt-4 text-xs leading-relaxed text-slate-500">

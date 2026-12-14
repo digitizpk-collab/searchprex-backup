@@ -78,10 +78,10 @@ export default function ClevelandAgencyGuide() {
           ))}
         </div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
-          <div className="rounded-3xl bg-blue-950 p-6 text-white sm:p-8">
+        <div className="mt-12 grid min-w-0 gap-8 2xl:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] 2xl:items-start">
+          <div className="min-w-0 rounded-3xl bg-blue-950 p-6 text-white sm:p-8">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-200">When the last agency disappointed</p>
-            <h3 className="mt-3 text-2xl font-extrabold leading-tight sm:text-3xl">Exhausted by previous SEO agencies?</h3>
+            <h3 className="mt-3 text-2xl font-extrabold leading-tight text-white sm:text-3xl">Exhausted by previous SEO agencies?</h3>
             <p className="mt-4 text-sm leading-6 text-blue-50 sm:text-base">
               Reset with evidence and access. Ask for a review of the current site, analytics, Search Console, local profile, and lead path; then agree what to fix first and how progress will be reported. SearchPrex offers a complimentary Cleveland review through the <Link className="font-semibold text-white underline decoration-blue-300 underline-offset-4" href="/free-audit">free SEO audit request</Link>.
             </p>
@@ -90,7 +90,7 @@ export default function ClevelandAgencyGuide() {
             </Link>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-800">What SearchPrex puts on the table</p>
               <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">A clear local SEO plan, with practical limits.</h3>

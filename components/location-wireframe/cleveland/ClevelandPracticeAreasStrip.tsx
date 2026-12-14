@@ -4,18 +4,19 @@ import React, { useRef } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const PARTNERS = [
+const PARTNERS: { name: string; role: string; detail: string; mark: string; href?: string }[] = [
   {
     name: "Codesloci",
     role: "Intake-efficiency technology partner",
     detail: "Partner for the lead-filtering and approved follow-up workflow.",
     mark: "C",
+    href: "https://codesloci.com/",
   },
   {
-    name: "Mohsin Tech",
+    name: "Alfa Tech",
     role: "AI call-operator delivery partner",
-    detail: "Handles the solution's AI-based call-operator system.",
-    mark: "M",
+    detail: "Supports delivery of the solution's AI-based call-operator system.",
+    mark: "A",
   },
 ];
 
@@ -37,6 +38,11 @@ function PartnerCard({ partner }: { partner: (typeof PARTNERS)[number] }) {
         <h3 className="text-lg font-extrabold tracking-tight sm:text-xl">{partner.name}</h3>
         <p className="mt-0.5 text-xs font-bold uppercase tracking-wide text-blue-800 sm:text-sm">{partner.role}</p>
         <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">{partner.detail}</p>
+        {partner.href && (
+          <a href={partner.href} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-blue-900 underline underline-offset-2 hover:text-blue-700">
+            Visit Codesloci <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        )}
       </div>
     </article>
   );
@@ -56,12 +62,12 @@ export default function ClevelandPracticeAreasStrip() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#0a285d] via-[#103d86] to-[#082454] py-9 text-white shadow-xl sm:py-12">
           <div className="px-5 text-center sm:px-8">
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-blue-200">Cleveland law firm intake solution</p>
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-blue-200">SearchPrex intake-efficiency solution</p>
             <h2 id="cleveland-partners-heading" className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
-              Built by SearchPrex, with specialist partners
+              Our Big Partners
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base">
-              SearchPrex shapes the local strategy for solo attorneys and law firms in Cleveland and Cuyahoga County. Codesloci and Mohsin Tech support the solution's technology and delivery.
+              SearchPrex plans the solution for solo attorneys and law firms in Cleveland and Cuyahoga County, with Codesloci and Alfa Tech supporting its technology and delivery.
             </p>
           </div>
 

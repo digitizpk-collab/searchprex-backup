@@ -38,7 +38,7 @@ export default function ClevelandCodeslociStickyBar() {
             SearchPrex intake solution
           </span>
           <span className="text-xs font-medium text-slate-200 sm:text-sm">
-            <strong className="font-bold text-white">Cleveland &amp; Cuyahoga County firms:</strong> Plan a better first response with Mohsin Tech's AI call-operator system.
+            <strong className="font-bold text-white">Cleveland &amp; Cuyahoga County firms:</strong> Plan a better first response with Alfa Tech's AI call-operator system.
           </span>
         </div>
 

@@ -9,11 +9,11 @@ import ClevelandFaqAndCta from "./ClevelandFaqAndCta";
 import ClevelandCoverage from "./ClevelandCoverage";
 import ClevelandPpcVsSeoTable from "./ClevelandPpcVsSeoTable";
 import LocationLocalCaseStudies from "../LocationLocalCaseStudies";
-import ClevelandCodeslociStickyBar from "./ClevelandCodeslociStickyBar";
 import ClevelandPracticeDesksGrid from "./ClevelandPracticeDesksGrid";
 import ClevelandCodeslociTrialCard from "./ClevelandCodeslociTrialCard";
 import ClevelandPracticeAreasStrip from "./ClevelandPracticeAreasStrip";
 import ClevelandAgencyGuide from "./ClevelandAgencyGuide";
+import CityGbpChecklistStrip from "../CityGbpChecklistStrip";
 
 interface ClevelandWireframeViewProps {
   page: CityPage;
@@ -22,18 +22,18 @@ interface ClevelandWireframeViewProps {
 export default function ClevelandWireframeView({ page }: ClevelandWireframeViewProps) {
   return (
     <div className="w-full bg-white font-sans text-slate-900 selection:bg-neutral-900 selection:text-white">
-      <ClevelandCodeslociStickyBar />
       <ClevelandHero />
-      <ClevelandPracticeAreasStrip />
       <ClevelandCodeslociTrialCard />
       <ClevelandPracticeDesksGrid />
       <ClevelandCoverage />
+      <CityGbpChecklistStrip city={page.city} />
       <LocationLocalCaseStudies page={page} showIndependentProfiles={false} />
       <ClevelandAgencyGuide />
       <ClevelandFounderBio />
       <ClevelandPricingTiers />
       <ClevelandPpcVsSeoTable />
       <ClevelandFaqAndCta faqs={page.faqs} />
+      <ClevelandPracticeAreasStrip />
     </div>
   );
 }
