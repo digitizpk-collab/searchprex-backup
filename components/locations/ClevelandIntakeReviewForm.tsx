@@ -50,14 +50,14 @@ export default function ClevelandIntakeReviewForm() {
   }
 
   return (
-    <form onSubmit={submit} className="mx-auto grid max-w-4xl gap-4 rounded-2xl border border-white/20 bg-white p-5 text-slate-900 shadow-xl sm:grid-cols-2 sm:p-7">
+    <form onSubmit={submit} className="mx-auto grid w-full max-w-4xl min-w-0 gap-4 rounded-2xl border border-white/20 bg-white p-4 text-slate-900 shadow-xl sm:grid-cols-2 sm:p-7">
       {status === "error" && <p role="alert" className="sm:col-span-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
       <label className="block text-sm font-semibold">Your name<input value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" className="mt-1.5 h-11 w-full rounded-lg border border-slate-300 px-3 font-normal outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100" placeholder="Your name" required /></label>
       <label className="block text-sm font-semibold">Firm website<input type="url" value={website} onChange={(event) => setWebsite(event.target.value)} autoComplete="url" className="mt-1.5 h-11 w-full rounded-lg border border-slate-300 px-3 font-normal outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100" placeholder="https://yourfirm.com" required /></label>
       <label className="block text-sm font-semibold">Work email<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" className="mt-1.5 h-11 w-full rounded-lg border border-slate-300 px-3 font-normal outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100" placeholder="you@yourfirm.com" required /></label>
       <label className="block text-sm font-semibold">Firm size<select value={firmSize} onChange={(event) => setFirmSize(event.target.value)} className="mt-1.5 h-11 w-full rounded-lg border border-slate-300 bg-white px-3 font-normal outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-100"><option>Solo attorney</option><option>2–10 attorneys</option><option>11+ attorneys</option></select></label>
-      <div className="sm:col-span-2"><TurnstileWidget onToken={setTurnstileToken} resetKey={resetKey} /></div>
-      <button type="submit" disabled={status === "submitting"} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-blue-950 px-6 py-3 text-sm font-extrabold text-white transition hover:bg-blue-900 disabled:cursor-wait disabled:opacity-60 sm:col-span-2">{status === "submitting" ? "Sending request…" : "Request a workflow review"}<ArrowRight className="h-4 w-4" /></button>
+      <div className="min-w-0 overflow-x-auto sm:col-span-2"><TurnstileWidget onToken={setTurnstileToken} resetKey={resetKey} className="max-w-full" /></div>
+      <button type="submit" disabled={status === "submitting"} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-950 px-4 py-3 text-center text-sm font-extrabold text-white transition hover:bg-blue-900 disabled:cursor-wait disabled:opacity-60 sm:col-span-2">{status === "submitting" ? "Sending request…" : "Request a workflow review"}<ArrowRight className="h-4 w-4 shrink-0" /></button>
       <p className="text-xs leading-relaxed text-slate-500 sm:col-span-2">By submitting, you are asking SearchPrex to contact you about this request. Do not include confidential client or case details.</p>
     </form>
   );

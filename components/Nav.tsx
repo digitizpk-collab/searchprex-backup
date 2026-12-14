@@ -41,6 +41,7 @@ const navLinks: NavLink[] = [
       { href: "/locations/michigan/detroit", label: "Detroit, MI" },
       { href: "/locations/michigan/grand-rapids", label: "Grand Rapids, MI" },
       { href: "/locations/ohio/cleveland", label: "Cleveland, OH" },
+      { href: "/locations/ohio/cleveland/intake-efficiency", label: "Cleveland Intake Efficiency", sub: true },
       { href: "/locations/pennsylvania/philadelphia", label: "Philadelphia, PA" },
       { href: "/locations/new-mexico/albuquerque", label: "Albuquerque, NM" },
       { href: "/locations/kansas", label: "Kansas — all cities" },

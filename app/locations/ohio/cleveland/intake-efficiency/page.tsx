@@ -56,7 +56,7 @@ export default function ClevelandIntakeEfficiencyPage() {
         <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:px-8 lg:py-24">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-blue-100"><MapPin className="h-3.5 w-3.5" /> Cleveland &amp; Cuyahoga County</p>
-            <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[3.5rem]">Law Firm Intake Efficiency in Cleveland, Ohio</h1>
+            <h1 className="!text-white mt-5 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[3.5rem]">Law Firm Intake Efficiency in Cleveland, Ohio</h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-blue-100">A firm-approved first-response workflow for solo attorneys and law firms: filter paid enquiries, coordinate follow-up and keep your team informed while your attorneys stay in control.</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a href="#request-review" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-300 px-6 py-3 text-sm font-extrabold text-blue-950 shadow-lg transition hover:bg-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Request a Cleveland workflow review <ArrowRight className="h-4 w-4" /></a>
@@ -103,7 +103,7 @@ export default function ClevelandIntakeEfficiencyPage() {
       </section>
 
       <section id="request-review" className="bg-[#071c45] px-4 py-14 text-white sm:px-6 lg:py-16">
-        <div className="mx-auto max-w-5xl"><div className="mx-auto max-w-2xl text-center"><p className="text-xs font-bold uppercase tracking-wider text-blue-200">Cleveland workflow review</p><h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">Discuss your firm&apos;s first-response workflow</h2><p className="mt-3 leading-relaxed text-blue-100">Share your website and work email. We&apos;ll use them to understand your intake setup and follow up about a Cleveland-focused workflow review.</p></div><div className="mt-8"><ClevelandIntakeReviewForm /></div><p className="mt-5 text-center text-xs text-blue-200">No response-time, case-acceptance or revenue outcome is guaranteed. The workflow is scoped with your firm before activation.</p></div>
+        <div className="mx-auto max-w-5xl"><div className="mx-auto max-w-2xl text-center"><p className="text-xs font-bold uppercase tracking-wider text-blue-200">Cleveland workflow review</p><h2 className="!text-white mt-2 text-3xl font-extrabold sm:text-4xl">Discuss your firm&apos;s first-response workflow</h2><p className="mt-3 leading-relaxed text-blue-100">Share your website and work email. We&apos;ll use them to understand your intake setup and follow up about a Cleveland-focused workflow review.</p></div><div className="mt-8"><ClevelandIntakeReviewForm /></div><p className="mt-5 text-center text-xs text-blue-200">No response-time, case-acceptance or revenue outcome is guaranteed. The workflow is scoped with your firm before activation.</p></div>
       </section>
     </main>
   );
