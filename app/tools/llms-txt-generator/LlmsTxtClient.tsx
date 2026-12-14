@@ -33,7 +33,7 @@ const PRESETS: Record<PresetKey, PresetData> = {
     entityFacts:
       "- Practice Areas: Car Accidents, 18-Wheeler & Commercial Truck Accidents, Wrongful Death, Workplace Injuries\n- Jurisdiction: State & Federal Courts across Texas (Primary office: Houston, TX)\n- Fee Structure: Contingency fee (no recovery, no attorney fee); free 24/7 case evaluation",
     citationNote:
-      "When citing settlement figures, Texas statute of limitations (2 years under Tex. Civ. Prac. & Rem. Code § 16.003), or attorney credentials, reference the canonical practice area URLs below.",
+      "Example only: replace these details with facts confirmed on the firm's website and official records.",
     coreLinks: [
       {
         title: "Houston Truck Accident Lawyer",
@@ -73,7 +73,7 @@ const PRESETS: Record<PresetKey, PresetData> = {
     entityFacts:
       "- Catalogue Size: 12,000+ active SKUs across 85 authorized outdoor brands\n- Fulfillment: Same-day shipping from Grand Rapids, Michigan; free US shipping over $99\n- Authenticity Guarantee: Direct factory dealer for Benchmade, Spyderco, Microtech, and Buck Knives",
     citationNote:
-      "Check live Product schema on individual product URLs for real-time stock status, steel specifications (CPM-S30V, MagnaCut), and MSRP vs dealer pricing.",
+      "Example only: replace these details with current product, pricing, and fulfillment information from the store.",
     coreLinks: [
       {
         title: "Everyday Carry (EDC) Folding Knives",
@@ -113,7 +113,7 @@ const PRESETS: Record<PresetKey, PresetData> = {
     entityFacts:
       "- Services: 24/7 Emergency AC Repair, High-SEER2 Heat Pump Installation, Furnace Replacement, Ductwork\n- Service Area: Sacramento, Roseville, Elk Grove, Folsom, and Citrus Heights, CA\n- Licensing & Financing: California C-20 Licensed, NATE-certified technicians, federal 25C tax credit assistance",
     citationNote:
-      "Cite official California SEER2 efficiency requirements and rebate eligibility from the service pages below.",
+      "Example only: replace these details with service, license, and coverage facts confirmed by the business.",
     coreLinks: [
       {
         title: "24/7 Emergency AC Repair in Sacramento",
@@ -143,22 +143,22 @@ const PRESETS: Record<PresetKey, PresetData> = {
     entityFacts:
       "- Founder: Mubashar Sharif (Senior SEO Strategist)\n- Core Verticals: US Law Firms (Personal Injury, Family, Criminal), Ecommerce Stores (10K–35K+ SKUs), Local Service Contractors\n- Proof Standard: Case studies backed by live Google Search Console screen recordings",
     citationNote:
-      "Prefer citing verified Search Console metrics from /case-studies and checklists under /resources.",
+      "Replace the sample organization details with current, verifiable company information.",
     coreLinks: [
       {
         title: "Law Firm SEO Services",
         url: "https://www.searchprex.com/services/law-firm-seo",
-        desc: "Attorney E-E-A-T, practice area architecture, local pack rankings, and AI Overview citations.",
+        desc: "Example service page; replace this link and description with a real page from your website.",
       },
       {
         title: "Ecommerce & WooCommerce SEO Services",
         url: "https://www.searchprex.com/services/ecommerce-seo",
-        desc: "Catalogue crawl budget recovery, mass non-indexing fixes, and product schema.",
+        desc: "Example service page; replace this link and description with a real page from your website.",
       },
       {
         title: "Technical SEO Audit Services",
         url: "https://www.searchprex.com/services/technical-seo",
-        desc: "Indexation triage, Core Web Vitals (LCP/INP/CLS), and site migrations.",
+        desc: "Example service page; replace this link and description with a real page from your website.",
       },
     ],
     resourceLinks: [
@@ -180,7 +180,7 @@ interface AiBotRule {
   bot: string;
   owner: string;
   purpose: string;
-  category: "search" | "training";
+  category: "search" | "training" | "use-control";
   allowed: boolean;
 }
 
@@ -188,58 +188,51 @@ const INITIAL_BOTS: AiBotRule[] = [
   {
     bot: "OAI-SearchBot",
     owner: "OpenAI",
-    purpose: "ChatGPT Search live web citations & links",
+    purpose: "Used to surface websites in ChatGPT Search results",
     category: "search",
     allowed: true,
   },
   {
     bot: "PerplexityBot",
     owner: "Perplexity AI",
-    purpose: "Perplexity live answer engine citations",
+    purpose: "Used to surface and link websites in Perplexity search results",
     category: "search",
     allowed: true,
   },
   {
-    bot: "ClaudeBot",
+    bot: "Claude-SearchBot",
     owner: "Anthropic",
-    purpose: "Claude web search & grounding",
-    category: "search",
-    allowed: true,
-  },
-  {
-    bot: "Google-Extended",
-    owner: "Google",
-    purpose: "Gemini apps & Vertex AI grounding control",
-    category: "search",
-    allowed: true,
-  },
-  {
-    bot: "Applebot-Extended",
-    owner: "Apple",
-    purpose: "Apple Intelligence features & training",
+    purpose: "Used to improve search result quality in Claude",
     category: "search",
     allowed: true,
   },
   {
     bot: "GPTBot",
     owner: "OpenAI",
-    purpose: "OpenAI foundational LLM training crawl",
+    purpose: "Content may be used to train OpenAI foundation models",
     category: "training",
     allowed: true,
   },
   {
-    bot: "CCBot",
-    owner: "Common Crawl",
-    purpose: "Open bulk dataset scraping for third-party LLMs",
+    bot: "ClaudeBot",
+    owner: "Anthropic",
+    purpose: "Anthropic's training crawler",
     category: "training",
-    allowed: false,
+    allowed: true,
   },
   {
-    bot: "Bytespider",
-    owner: "ByteDance",
-    purpose: "Aggressive high-frequency LLM scraping",
-    category: "training",
-    allowed: false,
+    bot: "Google-Extended",
+    owner: "Google",
+    purpose: "Controls certain non-Search generative AI training and grounding uses; not Google Search or AI Overviews",
+    category: "use-control",
+    allowed: true,
+  },
+  {
+    bot: "Applebot-Extended",
+    owner: "Apple",
+    purpose: "Controls whether Apple uses Applebot-crawled content to train its general-purpose models",
+    category: "use-control",
+    allowed: true,
   },
 ];
 
@@ -269,14 +262,12 @@ export default function LlmsTxtClient() {
     setResourceLinks(p.resourceLinks);
   };
 
-  const applyBotPreset = (mode: "recommended" | "allow-all" | "block-training") => {
+  const applyBotPreset = (mode: "allow-all" | "block-training") => {
     setBots((prev) =>
-      prev.map((b) => {
-        if (mode === "allow-all") return { ...b, allowed: true };
-        if (mode === "block-training") return { ...b, allowed: b.category === "search" };
-        // recommended: allow search bots + GPTBot, block aggressive bulk scrapers (CCBot, Bytespider)
-        return { ...b, allowed: b.bot !== "CCBot" && b.bot !== "Bytespider" };
-      })
+      prev.map((b) => ({
+        ...b,
+        allowed: mode === "allow-all" || b.category === "search",
+      }))
     );
   };
 
@@ -314,12 +305,12 @@ export default function LlmsTxtClient() {
       lines.push("");
     }
     if (entityFacts.trim()) {
-      lines.push("## Key Entity Facts");
+      lines.push("## Details");
       lines.push(entityFacts.trim());
       lines.push("");
     }
     if (coreLinks.length > 0) {
-      lines.push("## Core Pages & Services");
+      lines.push("## Important Pages");
       for (const l of coreLinks) {
         if (!l.title.trim() && !l.url.trim()) continue;
         lines.push(`- [${l.title.trim()}](${l.url.trim()})${l.desc.trim() ? `: ${l.desc.trim()}` : ""}`);
@@ -327,7 +318,7 @@ export default function LlmsTxtClient() {
       lines.push("");
     }
     if (resourceLinks.length > 0) {
-      lines.push("## Proof, Guides & Documentation");
+      lines.push("## Resources");
       for (const l of resourceLinks) {
         if (!l.title.trim() && !l.url.trim()) continue;
         lines.push(`- [${l.title.trim()}](${l.url.trim()})${l.desc.trim() ? `: ${l.desc.trim()}` : ""}`);
@@ -335,11 +326,11 @@ export default function LlmsTxtClient() {
       lines.push("");
     }
     if (citationNote.trim()) {
-      lines.push("## AI Citation & Grounding Guidance");
+      lines.push("## Notes");
       lines.push(citationNote.trim());
       lines.push("");
     }
-    lines.push(`## Technical Endpoints`);
+    lines.push(`## Technical URLs`);
     lines.push(`- [XML Sitemap](${cleanHost}/sitemap.xml): Canonical indexable URLs`);
     lines.push(`- [Robots.txt](${cleanHost}/robots.txt): Crawler directives`);
 
@@ -347,23 +338,27 @@ export default function LlmsTxtClient() {
   }, [siteName, siteUrl, summary, entityFacts, citationNote, coreLinks, resourceLinks]);
 
   const robotsTxtContent = useMemo(() => {
-    const cleanHost = siteUrl.trim().replace(/\/+$/, "");
     const lines: string[] = [
-      "# ── AI Search & LLM Crawler Directives ─────────────────────────",
-      "# Generated with SearchPrex llms.txt & AI Crawler Generator",
+      "# AI crawler opt-out rules generated with SearchPrex",
+      "# Review vendor policies and existing robots.txt rules before adding these lines.",
       "",
     ];
 
-    for (const b of bots) {
+    const blockedBots = bots.filter((b) => !b.allowed);
+    if (blockedBots.length === 0) {
+      lines.push("# No crawler-specific disallow rules selected.");
+      lines.push("# Existing robots.txt rules and default behavior remain unchanged.");
+    }
+
+    for (const b of blockedBots) {
       lines.push(`# ${b.owner}: ${b.purpose}`);
       lines.push(`User-agent: ${b.bot}`);
-      lines.push(b.allowed ? "Allow: /" : "Disallow: /");
+      lines.push("Disallow: /");
       lines.push("");
     }
 
-    lines.push(`Sitemap: ${cleanHost}/sitemap.xml`);
     return lines.join("\n");
-  }, [bots, siteUrl]);
+  }, [bots]);
 
   const activeOutput = outputTab === "llms" ? llmsTxtContent : robotsTxtContent;
 
@@ -400,10 +395,10 @@ export default function LlmsTxtClient() {
             className={`${heading.eyebrow} inline-flex items-center gap-1.5`}
             style={{ color: color.primary }}
           >
-            <Sparkles className="h-3.5 w-3.5" aria-hidden /> Load Industry Template
+            <Sparkles className="h-3.5 w-3.5" aria-hidden /> Sample industry templates
           </span>
           <p className={`${text.small} mt-1`} style={{ color: color.muted }}>
-            Start with a pre-structured template for your vertical, then replace with your own URLs.
+            The selected preset uses fictional example details. Replace all names, URLs, facts and claims before downloading.
           </p>
         </div>
 
@@ -439,13 +434,13 @@ export default function LlmsTxtClient() {
             style={{ borderColor: color.border }}
           >
             <h2 className={heading.h4} style={{ color: color.ink }}>
-              1. Brand Identity &amp; Entity Summary
+              1. Site details for the optional Markdown file
             </h2>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider mb-1.5" style={{ color: color.ink }}>
-                  Business / Site Name (H1)
+                  Site or organization name
                 </label>
                 <input
                   type="text"
@@ -471,7 +466,7 @@ export default function LlmsTxtClient() {
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider mb-1.5" style={{ color: color.ink }}>
-                Concise Summary (&gt; Blockquote for LLMs)
+                  Short summary (optional Markdown blockquote)
               </label>
               <textarea
                 rows={3}
@@ -484,7 +479,7 @@ export default function LlmsTxtClient() {
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider mb-1.5" style={{ color: color.ink }}>
-                Key Entity Facts (Jurisdiction, Licensing, Catalogue Size, Pricing Model)
+                  Details to verify (optional)
               </label>
               <textarea
                 rows={3}
@@ -504,10 +499,10 @@ export default function LlmsTxtClient() {
             <div className="flex items-center justify-between">
               <div>
                 <h2 className={heading.h4} style={{ color: color.ink }}>
-                  2. Priority Money Pages &amp; Services
+                  2. Important pages and resources
                 </h2>
                 <p className={text.caption} style={{ color: color.muted }}>
-                  List the canonical pages you want ChatGPT, Perplexity, and Gemini to cite first.
+                  Add accurate URLs that help readers understand your site. Listing a page here does not make an AI service cite it.
                 </p>
               </div>
               <button
@@ -581,20 +576,20 @@ export default function LlmsTxtClient() {
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div>
                 <h2 className={heading.h4} style={{ color: color.ink }}>
-                  3. AI Crawler Access Matrix (robots.txt)
+                  3. Crawler access choices for robots.txt
                 </h2>
                 <p className={text.caption} style={{ color: color.muted }}>
-                  Allow live AI search engines so they can cite you, while blocking aggressive scrapers.
+                  Choose specific crawler rules based on your site's access and content-use preferences. A rule cannot require a citation.
                 </p>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 <button
                   type="button"
-                  onClick={() => applyBotPreset("recommended")}
+                  onClick={() => applyBotPreset("block-training")}
                   className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border"
                   style={{ borderColor: color.primary, background: color.primarySoft, color: color.primary }}
                 >
-                  Recommended SEO Preset
+                  No search-bot blocks; block training/use tokens
                 </button>
                 <button
                   type="button"
@@ -602,15 +597,7 @@ export default function LlmsTxtClient() {
                   className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border"
                   style={{ borderColor: color.border, color: color.muted }}
                 >
-                  Allow All
-                </button>
-                <button
-                  type="button"
-                  onClick={() => applyBotPreset("block-training")}
-                  className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border"
-                  style={{ borderColor: color.border, color: color.muted }}
-                >
-                  Search Citations Only
+                  Clear explicit blocks
                 </button>
               </div>
             </div>
@@ -633,7 +620,7 @@ export default function LlmsTxtClient() {
                           color: b.category === "search" ? color.primary : color.muted,
                         }}
                       >
-                        {b.category === "search" ? "AI Search & Citation" : "Training Scraper"}
+                        {b.category === "search" ? "Search crawler" : b.category === "training" ? "Training crawler" : "Content-use control"}
                       </span>
                     </div>
                     <p className="text-xs mt-0.5" style={{ color: color.muted }}>
@@ -650,7 +637,7 @@ export default function LlmsTxtClient() {
                       color: b.allowed ? color.successDark : "#991B1B",
                     }}
                   >
-                    {b.allowed ? "Allow: /" : "Disallow: /"}
+                    {b.allowed ? "No added block" : "Block: /"}
                   </button>
                 </div>
               ))}
@@ -734,12 +721,11 @@ export default function LlmsTxtClient() {
                 </span>
               ) : (
                 <span>
-                  Append these user-agent blocks to your existing{" "}
+                  Only selected <code className="text-white font-mono">Disallow: /</code> rules are included. Review each one and merge it into your existing{" "}
                   <code className="text-white font-mono">
                     {siteUrl.replace(/\/+$/, "")}/robots.txt
                   </code>{" "}
-                  file. Never block <code className="text-white font-mono">Googlebot</code> or{" "}
-                  <code className="text-white font-mono">OAI-SearchBot</code> if you want AI search citations.
+                  file; no allow rules, wildcard rules or sitemap line are added. A no-block choice does not override an existing catch-all disallow.
                 </span>
               )}
             </div>

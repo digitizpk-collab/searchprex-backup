@@ -225,7 +225,7 @@ export async function runOutreachPreparation(options: PrepareOptions): Promise<P
 
       if (isSearchPrex) {
         if (/llm|ai overview|chatgpt|perplexity|gptbot|ai search|generative/i.test(prospectTextForMatching)) {
-          suggestedUrl = 'https://www.searchprex.com/tools/llms-txt-generator';
+          suggestedUrl = 'https://www.searchprex.com/resources/solution/llms-txt-generator';
           suggestedValue =
             'Free interactive llms.txt & AI bot robots.txt generator for controlling how GPTBot, ClaudeBot, PerplexityBot and Google-Extended index a site';
         } else if (/regex|search console|\bgsc\b|query filter/i.test(prospectTextForMatching)) {

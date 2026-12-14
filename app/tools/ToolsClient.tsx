@@ -41,10 +41,10 @@ const tools = [
     iconColor: "#0a0a0a",
     accentColor: "#171717",
     label: "llms.txt & AI Crawler Generator",
-    desc: "Generate a spec-compliant /llms.txt Markdown file and AI crawler robots.txt rules (OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended).",
-    tags: ["llms.txt", "AI Crawlers", "GEO / AEO"],
+    desc: "Draft an optional llms.txt file and selected AI-related robots.txt disallow rules. Review vendor policies before publishing.",
+    tags: ["llms.txt", "robots.txt", "AI crawlers"],
     status: "live",
-    href: "/tools/llms-txt-generator",
+    href: "/resources/solution/llms-txt-generator",
     stats: "Instant download",
   },
   {

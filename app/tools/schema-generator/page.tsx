@@ -196,7 +196,7 @@ const RELATED_TOOLS = [
   {
     label: "llms.txt Generator",
     desc: "Create AI crawler robots.txt and llms.txt rules for ChatGPT & Perplexity",
-    href: "/tools/llms-txt-generator",
+    href: "/resources/solution/llms-txt-generator",
     icon: "🤖",
   },
   {
@@ -368,7 +368,7 @@ export default function SchemaGeneratorPage() {
               eCommerce SEO Checklist
             </Link>{" "}
             covers Product and Merchant Return Policy markup in detail, and our guide on{" "}
-            <Link href="/tools/llms-txt-generator" className={linkStyle}>
+            <Link href="/resources/solution/llms-txt-generator" className={linkStyle}>
               AI Crawler Rules & llms.txt
             </Link>{" "}
             explains how to optimize for ChatGPT Search and Perplexity.

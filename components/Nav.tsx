@@ -127,7 +127,7 @@ const INTERNATIONAL_SOLUTIONS = [
   { href: "/resources/solution#playbooks", label: "Technical SEO Playbooks", desc: "Practical fixes for indexing, canonical and page speed issues" },
   { href: "/resources/solution/serp-checker", label: "Free SERP Checker", desc: "Check returned Google results and SERP features by keyword and country" },
   { href: "/resources/solution/schema-generator", label: "Schema Markup Generator", desc: "Draft JSON-LD for local, legal, product and content pages" },
-  { href: "/resources/solution/llms-txt-generator", label: "AI Crawler File Generator", desc: "Create an llms.txt file for AI crawlers" },
+  { href: "/resources/solution/llms-txt-generator", label: "llms.txt & AI robots.txt Generator", desc: "Draft an optional Markdown overview and review crawler access rules" },
   { href: "/resources/solution/serp-simulator", label: "SERP Snippet Preview", desc: "Preview how page titles and descriptions may appear" },
   { href: "/resources/solution/ai-search", label: "AI Search Visibility Audit", desc: "Benchmark citations in Perplexity & AI Overviews" },
 ];
