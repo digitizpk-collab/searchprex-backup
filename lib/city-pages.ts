@@ -268,9 +268,9 @@ export const CITY_PAGES: CityPage[] = [
     state: "Ohio",
     stateAbbr: "OH",
     county: "Cuyahoga County",
-    metaTitle: "Cleveland Law Firm SEO (From $1,200/mo) | SearchPrex",
+    metaTitle: "Cleveland Law Firm SEO from $1,200/mo | SearchPrex",
     metaDescription:
-      "Cleveland law firm SEO from $1,200 per month. Month-to-month plans can include local visibility, practice-area content, and performance tracking. Request a complimentary Cleveland SEO review.",
+      "SEO packages for Cleveland law firms and solo attorneys from $1,200/mo. Local SEO, GBP and technical audits, reporting, and a roadmap. Request a free review.",
     h1: "Law Firm SEO in Cleveland, Ohio",
     heroSub:
       "SearchPrex provides Cleveland law firm SEO with monthly plans, local visibility work, practice-area content, and performance tracking.",

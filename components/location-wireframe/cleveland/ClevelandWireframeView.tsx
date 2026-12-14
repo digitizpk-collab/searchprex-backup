@@ -14,6 +14,7 @@ import ClevelandCodeslociTrialCard from "./ClevelandCodeslociTrialCard";
 import ClevelandPracticeAreasStrip from "./ClevelandPracticeAreasStrip";
 import ClevelandAgencyGuide from "./ClevelandAgencyGuide";
 import CityGbpChecklistStrip from "../CityGbpChecklistStrip";
+import ClevelandPackageAndMethodology from "./ClevelandPackageAndMethodology";
 
 interface ClevelandWireframeViewProps {
   page: CityPage;
@@ -30,6 +31,7 @@ export default function ClevelandWireframeView({ page }: ClevelandWireframeViewP
       <LocationLocalCaseStudies page={page} showIndependentProfiles={false} />
       <ClevelandAgencyGuide />
       <ClevelandFounderBio />
+      <ClevelandPackageAndMethodology />
       <ClevelandPricingTiers />
       <ClevelandPpcVsSeoTable />
       <ClevelandFaqAndCta faqs={page.faqs} />
