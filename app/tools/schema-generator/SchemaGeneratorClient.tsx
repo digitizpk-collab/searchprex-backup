@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import {
   Code2,
   Copy,
@@ -112,10 +111,10 @@ const schemaTypes: SchemaTypeConfig[] = [
     icon: HelpCircle,
     color: "#0a0a0a",
     bg: "#f1f5f9",
-    desc: "For FAQ sections, support pages & AI Overviews",
+    desc: "For FAQ sections with questions and answers visible on the page",
     fields: [
-      { key: "faq1q", label: "Question 1", placeholder: "How long does local SEO take to produce results in the US?", required: true, colSpan: 2 },
-      { key: "faq1a", label: "Answer 1", placeholder: "Most US businesses see initial rank improvements within 60 to 90 days...", required: true, textarea: true, colSpan: 2 },
+      { key: "faq1q", label: "Question 1", placeholder: "What information should a customer check before contacting us?", required: true, colSpan: 2 },
+      { key: "faq1a", label: "Answer 1", placeholder: "Add the answer that appears on this page, using your own verified details...", required: true, textarea: true, colSpan: 2 },
       { key: "faq2q", label: "Question 2", placeholder: "What is the difference between LocalBusiness and LegalService schema?", colSpan: 2 },
       { key: "faq2a", label: "Answer 2", placeholder: "LegalService is a specialized subtype of LocalBusiness that includes...", textarea: true, colSpan: 2 },
       { key: "faq3q", label: "Question 3", placeholder: "Does schema markup guarantee Google rich results?", colSpan: 2 },
@@ -359,10 +358,23 @@ export default function SchemaGeneratorClient() {
   const [output, setOutput] = useState("");
   const [copied, setCopied] = useState(false);
   const [generated, setGenerated] = useState(false);
+  const [validationError, setValidationError] = useState("");
 
   const currentSchema = schemaTypes.find((s) => s.id === selectedType) || schemaTypes[0];
 
   const handleGenerate = () => {
+    const missingRequired = currentSchema.fields
+      .filter((field) => field.required && !formData[field.key]?.trim())
+      .map((field) => field.label);
+
+    if (missingRequired.length > 0) {
+      setValidationError(`Complete the required fields: ${missingRequired.join(", ")}.`);
+      setOutput("");
+      setGenerated(false);
+      return;
+    }
+
+    setValidationError("");
     const schema = generateSchema(selectedType, formData);
     setOutput(schema);
     setGenerated(true);
@@ -378,6 +390,7 @@ export default function SchemaGeneratorClient() {
     setFormData({});
     setOutput("");
     setGenerated(false);
+    setValidationError("");
   };
 
   return (
@@ -410,6 +423,7 @@ export default function SchemaGeneratorClient() {
                       setFormData({});
                       setOutput("");
                       setGenerated(false);
+                      setValidationError("");
                     }}
                     className={`flex flex-col items-center justify-center gap-2 p-3 rounded-xl border text-center transition-all min-h-[78px] ${
                       isSelected
@@ -458,34 +472,44 @@ export default function SchemaGeneratorClient() {
                   key={field.key}
                   className={field.colSpan === 2 || field.textarea ? "sm:col-span-2" : "sm:col-span-1"}
                 >
-                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  <label htmlFor={field.key} className="block text-xs font-semibold text-slate-700 mb-1.5">
                     {field.label}
                     {field.required && <span className="text-red-500 ml-1">*</span>}
                   </label>
                   {field.textarea ? (
                     <textarea
+                      id={field.key}
                       rows={3}
                       value={formData[field.key] || ""}
                       onChange={(e) =>
                         setFormData((prev) => ({ ...prev, [field.key]: e.target.value }))
                       }
                       placeholder={field.placeholder}
+                      required={field.required}
                       className="w-full px-3 py-2.5 text-base sm:text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-neutral-900 focus:ring-2 focus:ring-neutral-900/10 transition-all text-neutral-950 placeholder-slate-400 resize-none bg-white"
                     />
                   ) : (
                     <input
+                      id={field.key}
                       type="text"
                       value={formData[field.key] || ""}
                       onChange={(e) =>
                         setFormData((prev) => ({ ...prev, [field.key]: e.target.value }))
                       }
                       placeholder={field.placeholder}
+                      required={field.required}
                       className="w-full px-3 py-2.5 text-base sm:text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-neutral-900 focus:ring-2 focus:ring-neutral-900/10 transition-all text-neutral-950 placeholder-slate-400 bg-white"
                     />
                   )}
                 </div>
               ))}
             </div>
+
+            {validationError && (
+              <p role="alert" className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-800">
+                {validationError}
+              </p>
+            )}
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-3 mt-6 pt-5 border-t border-slate-100">

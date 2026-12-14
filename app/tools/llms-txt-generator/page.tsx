@@ -198,7 +198,7 @@ export default function LlmsTxtGeneratorPage() {
 
         <p className={`${text.small} mt-6`} style={{ color: color.muted }}>
           Need JSON-LD structured data to match your <code className="font-mono">llms.txt</code> entity facts? Use our{" "}
-          <Link href="/tools/schema-generator" className={inlineLink} style={{ color: color.primary }}>
+          <Link href="/resources/solution/schema-generator" className={inlineLink} style={{ color: color.primary }}>
             Free JSON-LD Schema Markup Generator
           </Link>{" "}
           or audit your crawl and indexing setup with the{" "}

@@ -77,7 +77,7 @@ const FREE_TOOLS: Array<[string, string, string]> = [
   ["All Free SEO Tools", "/resources/solution", "Interactive technical SEO, SERP, and schema utilities built by SearchPrex."],
   ["Free Google SERP Checker", "/resources/solution/serp-checker", "Check returned organic results, domain visibility and detected SERP features by keyword and country. Point-in-time snapshot; not rank tracking."],
   ["llms.txt & AI Bot Generator", "/resources/solution/llms-txt-generator", "Generate llms.txt files and AI crawler directives for GPTBot, PerplexityBot, ClaudeBot, and Google-Extended."],
-  ["Schema Markup Generator", "/resources/solution/schema-generator", "Generate JSON-LD structured data for LocalBusiness, LegalService, Product, FAQPage, and Article."],
+  ["Schema Markup Generator", "/resources/solution/schema-generator", "Draft JSON-LD for LocalBusiness, LegalService, Product, FAQPage, Article, and Review; validate the output before publishing."],
   ["Google SERP Simulator", "/resources/solution/serp-simulator", "Preview desktop and mobile Google title tags and meta descriptions by pixel width."],
   ["Law Firm Keyword Research Tool", "/resources/solution/keyword-research", "Explore high-intent legal practice-area and city keyword combinations."],
   ["AI Legal Intake Assistant", "/resources/solution/intake-assistant", "Interactive AI intake workflow demo for law firms."],

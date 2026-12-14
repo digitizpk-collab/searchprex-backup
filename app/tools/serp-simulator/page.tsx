@@ -212,7 +212,7 @@ export default function SerpSimulatorPage() {
       <Section tight>
         <p className="text-center text-sm text-[#5b6472]">
           More free tools:{" "}
-          <Link href="/tools/schema-generator" className={link}>
+          <Link href="/resources/solution/schema-generator" className={link}>
             Schema markup generator
           </Link>
           {" · "}
