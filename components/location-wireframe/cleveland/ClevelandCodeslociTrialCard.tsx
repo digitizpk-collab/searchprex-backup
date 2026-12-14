@@ -87,6 +87,12 @@ export default function ClevelandCodeslociTrialCard() {
               >
                 Discuss your workflow <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
+              <Link
+                href="/locations/ohio/cleveland/intake-efficiency"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/40 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                Cleveland workflow details <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
               <p className="flex items-center gap-2 text-sm font-medium text-blue-100">
                 <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                 Firm-approved rules, with attorney visibility throughout
