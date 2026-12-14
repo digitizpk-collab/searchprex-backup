@@ -314,21 +314,10 @@ async function fetchLiveSerperResult(
     // Detect SERP features from Serper payload
     const features = detectSerperFeatures(data)
 
-    // AI Overview or Featured Snippet Answer Box
-    let aiOverview: { title: string; url: string; domain: string; text: string } | undefined
-    if (data.answerBox) {
-      const ab = data.answerBox
-      const abUrl = ab.link || ''
-      const abDomain = abUrl ? domainFromUrl(abUrl) : ''
-      aiOverview = {
-        title: ab.title || 'Featured Answer',
-        url: abUrl,
-        domain: abDomain,
-        text: (ab.snippet || ab.answer || '').slice(0, 400),
-      }
-    }
-
-    const isAiOverview = !!aiOverview && domainMatches(aiOverview.domain, domain)
+    // Serper's `answerBox` may be a featured snippet or another answer box; it
+    // is not enough evidence to label the result as an AI Overview citation.
+    // Feature detection already records answer boxes as featured snippets.
+    const isAiOverview = false
     const position = foundResult?.rank ?? null
 
     // Competitors: top 10 domains frequency
@@ -353,7 +342,6 @@ async function fetchLiveSerperResult(
       top10: organicItems.slice(0, 10),
       competitors,
       totalResults: Math.max(totalScanned, organicItems.length),
-      ...(aiOverview ? { aiOverview } : {}),
     }
   } catch {
     return previewSerpKeyword(domain, keyword, location)

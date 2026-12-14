@@ -27,7 +27,7 @@ const PURPLE = "#171717";
 
 type Faq = { q: string; a: string };
 
-export default function SerpCheckerClient({ faqs }: { faqs: Faq[] }) {
+export default function SerpCheckerClient({ faqs, showExtendedContent = true }: { faqs: Faq[]; showExtendedContent?: boolean }) {
   const [domain, setDomain] = useState("");
   const [keywords, setKeywords] = useState<string[]>([]);
   const [draft, setDraft] = useState("");
@@ -96,8 +96,8 @@ export default function SerpCheckerClient({ faqs }: { faqs: Faq[] }) {
 
   const isPreview = data?.source === "preview";
   // Only meaningful when we actually looked. In preview mode every result has
-  // found === false, which would have printed "5 of your keywords aren't in the
-  // top 100" — a claim the tool has no basis for making.
+  // found === false, which would have incorrectly claimed a confirmed ranking
+  // absence even though preview examples do not measure the user's domain.
   const missing = data && !isPreview ? data.results.filter((r) => !r.found).length : 0;
 
   // Carries the visitor's work across to the audit form instead of making them
@@ -109,7 +109,7 @@ export default function SerpCheckerClient({ faqs }: { faqs: Faq[] }) {
     : "/free-audit";
 
   return (
-    <main className="bg-white min-h-screen">
+    <div className="bg-white min-h-screen">
 
       {/* ── Hero + form ── */}
       <section className="pt-28 pb-12 border-b border-slate-200">
@@ -118,7 +118,7 @@ export default function SerpCheckerClient({ faqs }: { faqs: Faq[] }) {
           <div className="flex items-center gap-2 mb-6">
             <Link href="/" className="text-slate-600 text-sm hover:text-neutral-950 transition-colors">Home</Link>
             <span className="text-slate-400">›</span>
-            <Link href="/tools" className="text-slate-600 text-sm hover:text-neutral-950 transition-colors">Free SEO Tools</Link>
+            <Link href="/resources/solution" className="text-slate-600 text-sm hover:text-neutral-950 transition-colors">Solutions</Link>
             <span className="text-slate-400">›</span>
             <span className="text-neutral-950 text-sm font-semibold">SERP Checker</span>
           </div>
@@ -129,17 +129,16 @@ export default function SerpCheckerClient({ faqs }: { faqs: Faq[] }) {
           </div>
 
           <h1 className="text-4xl sm:text-5xl font-black text-neutral-950 mb-4 leading-tight">
-            Where do you actually <br />
-            <span className="text-neutral-950">rank on Google?</span>
+            Free SERP Checker: <span className="text-neutral-950">Analyze Google Results</span>
           </h1>
           <p className="text-slate-600 text-lg max-w-2xl leading-relaxed mb-8">
             Your own searches can vary by location and context. Enter a domain and up to{" "}
             {MAX_KEYWORDS} keywords for a country-level snapshot of returned Google results, available SERP features,
-            and whether your domain appears in the returned top 100. This is a point-in-time check, not historical tracking.
+            and whether your domain appears in the returned results. This is a point-in-time check, not historical tracking.
           </p>
           <p className="text-slate-600 text-sm max-w-2xl leading-relaxed -mt-4 mb-8">
             Want to see how a title and meta description will look in Google instead?{" "}
-            <Link href="/tools/serp-simulator" className="font-semibold text-neutral-950 underline underline-offset-2">
+            <Link href="/resources/solution/serp-simulator" className="font-semibold text-neutral-950 underline underline-offset-2">
               Use the SERP simulator
             </Link>
             .
@@ -244,9 +243,10 @@ export default function SerpCheckerClient({ faqs }: { faqs: Faq[] }) {
               className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-neutral-900 px-6 font-bold text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Search className="h-5 w-5" />}
-              {loading ? "Checking Google…" : "Check My Rankings"}
+              {loading ? "Checking Google…" : "Check SERP"}
             </button>
           </form>
+          <p className="mt-3 text-xs leading-relaxed text-slate-500">No signup. Up to {MAX_KEYWORDS} keywords per run; live provider checks have a daily limit of 15 keyword lookups per visitor (UTC reset).</p>
 
           {error && (
             <div className="mt-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
@@ -311,7 +311,7 @@ export default function SerpCheckerClient({ faqs }: { faqs: Faq[] }) {
             {missing > 0 && (
               <div className="mt-8 flex flex-col items-center gap-3 rounded-2xl border border-slate-200 bg-white p-8 text-center">
                 <p className="text-xl font-black text-neutral-950">
-                  {missing} of your keyword{missing === 1 ? "" : "s"} {missing === 1 ? "isn't" : "aren't"} in the top 100.
+                  {missing} keyword{missing === 1 ? " was" : "s were"} not found in the returned organic results.
                 </p>
                 <p className="max-w-xl text-sm text-slate-600">
                   A missing ranking is a symptom, not the problem. Get the founder to review the whole
@@ -328,6 +328,26 @@ export default function SerpCheckerClient({ faqs }: { faqs: Faq[] }) {
         </section>
       )}
 
+      {/* ── How to use the checker ── */}
+      <section aria-labelledby="serp-howto-heading" className="border-b border-slate-200 bg-white py-10 sm:py-12">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <h2 id="serp-howto-heading" className="text-center text-2xl font-black text-neutral-950 sm:text-3xl">How to use the SERP Checker</h2>
+          <ol className="mt-6 grid gap-4 sm:grid-cols-3">
+            {[
+              ["1", "Enter your domain and keywords", `Add your website and up to ${MAX_KEYWORDS} target queries. Keep each keyword focused on one search intent.`],
+              ["2", "Choose the target country", "Select the country you want to inspect. This checker reports country-level results, not a city or device-specific ranking."],
+              ["3", "Review results and SERP features", "Check the returned organic listings, your domain when found, and the search features detected for the query."],
+            ].map(([number, title, description]) => (
+              <li key={number} className="flex gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-lg font-black text-emerald-900">{number}</span>
+                <div><h3 className="font-bold text-neutral-950">{title}</h3><p className="mt-1.5 text-sm leading-relaxed text-slate-600">{description}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {showExtendedContent && <>
       {/* ── How to read the results ── */}
       <section className="py-12 bg-white border-b border-slate-200">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
@@ -336,23 +356,23 @@ export default function SerpCheckerClient({ faqs }: { faqs: Faq[] }) {
             {[
               {
                 n: "1",
-                t: "Your position is a range, not a fact",
-                d: "Google returns slightly different results by city, device and time of day. A keyword sitting at #8 today and #11 tomorrow hasn't moved in any meaningful sense — it's one position, wobbling. Treat anything inside ±3 as noise and watch the trend over weeks.",
+                t: "Treat this as a snapshot, not rank history",
+                d: "This check captures one provider response for the selected country and does not track changes over time. Search results can vary by location, device and context, so use the same settings when comparing future checks.",
               },
               {
                 n: "2",
                 t: "The URL that ranks matters more than the number",
-                d: "If Google is ranking your homepage for a service keyword, that's usually a content problem, not a rankings problem — you don't have a page that deserves the query yet. Building the right page often beats trying to push the wrong one up.",
+                d: "Check whether the returned page matches the query's intent. If the wrong page appears, review page targeting and internal links before trying to move a position number.",
               },
               {
                 n: "3",
                 t: "Position #1 isn't the top of the page any more",
-                d: "AI Overviews, featured snippets, local packs and People Also Ask boxes all sit above the first organic result. Ranking #1 underneath three SERP features can earn fewer clicks than ranking #4 on a clean results page. Read the features list before you celebrate the number.",
+                d: "AI Overviews, featured snippets, local packs and People Also Ask can change what appears above organic listings. Review the detected features alongside the organic results rather than reading rank position alone.",
               },
               {
                 n: "4",
                 t: "Who's above you tells you what to build",
-                d: "If the top 10 is directories and listicles, you need a comparison page. If it's all local businesses, your Google Business Profile is the lever. If it's Reddit and forums, Google has decided this query wants opinion, not marketing copy.",
+                d: "Look at the page types and domains returned. Directories, local businesses or discussion pages can indicate different expectations for content and search intent; validate the pattern across related queries before changing your strategy.",
               },
             ].map((s) => (
               <div key={s.n} className="flex gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
@@ -420,8 +440,7 @@ export default function SerpCheckerClient({ faqs }: { faqs: Faq[] }) {
             ))}
           </div>
           <p className="mt-5 text-sm leading-relaxed text-slate-600">
-            This is why an un-personalised check is the number worth tracking — and why the
-            position you see in your own browser is almost always flattering.
+            This checker uses a country selection and does not set a city, device or personal Google account context. Use it as a consistent comparison point, then compare it with your own Search Console performance data.
           </p>
         </div>
       </section>
@@ -473,13 +492,14 @@ export default function SerpCheckerClient({ faqs }: { faqs: Faq[] }) {
           </div>
         </div>
       </section>
+      </>}
 
       {/* ── Floating CTA ── */}
       <Link href="/free-audit"
         className="fixed bottom-4 right-4 z-30 inline-flex items-center gap-2 rounded-full bg-neutral-900 px-4 py-3 text-sm font-bold text-white shadow-2xl transition-all hover:scale-105 sm:bottom-5 sm:right-5 sm:px-5 sm:py-3.5">
         <BarChart3 className="h-4 w-4" /> Reality Check
       </Link>
-    </main>
+    </div>
   );
 }
 
@@ -490,7 +510,7 @@ function SourceBanner({ source }: { source: "dataforseo" | "serper" | "preview" 
     return (
       <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
         <Database className="h-4 w-4 shrink-0" />
-        Live Google SERP data — real-time organic positions &amp; SERP features verified.
+        Live results supplied by {source === "serper" ? "Serper" : "DataForSEO"} for this check — a point-in-time snapshot with detected SERP features.
       </div>
     );
   }
@@ -566,8 +586,8 @@ function ResultCard({ result: r }: { result: SerpKeywordResult }) {
               </>
             ) : (
               <>
-                <strong className="text-neutral-950">{r.yourDomain}</strong> doesn&apos;t appear in the
-                top 100 for this keyword in {r.location}.
+                <strong className="text-neutral-950">{r.yourDomain}</strong> was not found in the
+                {" "}{r.totalResults} organic results returned for this keyword in {r.location}.
               </>
             )}
           </div>

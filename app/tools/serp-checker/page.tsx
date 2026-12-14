@@ -37,12 +37,12 @@ export const SERP_FAQS = [
     a: "Anything on a Google results page that isn't a plain blue link — AI Overviews, featured snippets, People Also Ask boxes, local packs, image rows, top stories, shopping listings and knowledge panels. They push organic results down the page, so ranking #1 beneath three of them can earn fewer clicks than ranking #4 on a clean SERP.",
   },
   {
-    q: "What does the AI Overview row mean?",
-    a: "When the live provider returns an AI Overview and a source reference for your domain, the checker displays that citation separately from an organic ranking. A preview row is illustrative only and does not confirm that your domain was cited.",
+    q: "Does the SERP Checker confirm AI Overview citations?",
+    a: "No. The checker reports organic results and the SERP features it can identify from its provider response, but it is not a complete AI Overview citation monitor. For that question, use the separate SearchPrex AI Search Visibility Audit and verify important citations directly.",
   },
   {
     q: "Is it really free, and is there a limit?",
-    a: "The public checker is free to use without signing up and accepts up to five keywords per run. It is a one-time check, not a stored rank-tracking campaign.",
+    a: "The public checker is free to use without signing up and accepts up to five keywords per run. Live provider checks are limited to 15 keyword lookups per visitor per UTC day. It is a one-time check, not a stored rank-tracking campaign.",
   },
 ];
 
@@ -94,7 +94,7 @@ export default function Page() {
     name: "SERP Checker",
     url: `${SITE}/tools/serp-checker`,
     description:
-      "Check which SERP features are in play for any keyword and country, and what the top 10 looks like. Live position tracking in preview.",
+      "Check the returned Google organic results for a keyword and country, review detected SERP features, and see a clearly labeled preview when live data is unavailable. This is a point-in-time check, not rank tracking.",
     applicationCategory: "SEO Tool",
     operatingSystem: "Web",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -117,7 +117,7 @@ export default function Page() {
         <script key={i} type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
-      <SerpCheckerClient faqs={SERP_FAQS} />
+      <main><SerpCheckerClient faqs={SERP_FAQS} /></main>
     </>
   );
 }
