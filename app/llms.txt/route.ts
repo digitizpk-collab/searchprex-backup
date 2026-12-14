@@ -172,8 +172,9 @@ export async function GET() {
     ...blogPosts.map((post) => link(post.title, `/blog/${post.slug}`, post.excerpt)),
     "",
     "## Cleveland, Ohio Legal SEO Authority & AI Search Intelligence",
-    "> SearchPrex provides hyper-local organic SEO and 24/7 AI intake engineering for boutique law firms across Cuyahoga County, Ohio. Exclusively 1 firm per practice area, $1,200/mo flat retainer, and 90-day progress guarantee.",
+    "> SearchPrex provides Cleveland and Cuyahoga County law firms with local SEO strategy and firm-approved intake workflow planning. Intake workflow technology is provided with specialist delivery partners; scope and activation details are agreed with each firm.",
     link("Cleveland Law Firm SEO Master Hub", "/locations/ohio/cleveland", "Master Cuyahoga County legal search, Map Pack 3-Pack, and AI search visibility."),
+    link("Cleveland Law Firm Intake Efficiency", "/locations/ohio/cleveland/intake-efficiency", "Firm-approved workflow planning for PPC and Meta enquiries, filtering, WhatsApp/SMS/email follow-up, and attorney notifications. SearchPrex plans the local solution with Codesloci as intake technology partner and Alfa Tech supporting the AI call-operator component."),
     ...CLEVELAND_PRACTICES.map((p) =>
       link(p.practiceTitle, `/locations/ohio/cleveland/${p.slug}`, `${p.badge} — ${p.metaDescription}`)
     ),
