@@ -284,6 +284,33 @@ async function getRelatedSpokes(currentSlug: string) {
   if (currentSlug === "local-seo-updates") {
     return [
       {
+        slug: "google-december-2026-spam-update-local-seo",
+        href: "/resources/news/google-december-2026-spam-update-local-seo",
+        title: "Google December 2026 Spam Update Finished: What Local Sites Should Check",
+        category: "Local",
+        subcategory: "",
+        readTime: "5-minute read",
+        heroImage: "/images/audiences/technical-seo-indexing-crisis.webp",
+      },
+      {
+        slug: "google-business-profile-booking-partner-controls",
+        href: "/resources/news/google-business-profile-booking-partner-controls",
+        title: "Google Gives Businesses More Control Over Booking Partners on Business Profiles",
+        category: "Local",
+        subcategory: "",
+        readTime: "4-minute read",
+        heroImage: "/images/news/local-business-owner-storefront.webp",
+      },
+      {
+        slug: "google-business-profile-facebook-messenger-chat",
+        href: "/resources/news/google-business-profile-facebook-messenger-chat",
+        title: "Google Adds Facebook Messenger as a Google Business Profile Chat Option",
+        category: "Local",
+        subcategory: "",
+        readTime: "4-minute read",
+        heroImage: "/images/news/customer-using-phone-at-cafe.webp",
+      },
+      {
         slug: "google-business-profile-four-days-suggested-edits",
         href: "/resources/news/google-business-profile-four-days-suggested-edits",
         title: "Google Gives You Four Days to Reject a Suggested Edit",

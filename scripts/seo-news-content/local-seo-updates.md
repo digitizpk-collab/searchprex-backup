@@ -1,7 +1,9 @@
-<div class="callout"><strong>Accuracy note:</strong> every date and figure on this page is taken from the primary announcement or from established trade coverage, linked in Sources at the foot of the article. Log last updated November 10, 2026. Where a number could not be traced to a named source, it is not published here.</div>
+<div class="callout"><strong>Accuracy note:</strong> every date and figure on this page is taken from the primary announcement or from established trade coverage, linked in Sources at the foot of the article. Log last updated December 14, 2026. Where a number could not be traced to a named source, it is not published here.</div>
 
 | Date | Update | Impact | Action |
 |------|--------|--------|--------|
+| Dec 9 | December 2026 spam update completed (confirmed) | Medium | Compare local-page Search Console data; keep GBP metrics separate |
+| Dec 3 | Messenger chat and booking-partner controls announced (confirmed) | Low-Medium | Test profile chat routes and review active booking partners |
 | Nov 9 | Book Online buttons on some profiles without owner setup (observed) | Low-Medium | Click the button on your profile; fix or remove a link that fails |
 | Nov 6 | Gemini Business Profile tools reaching Workspace accounts | Low | Optional: ask your Workspace admin to enable Gemini |
 | Nov 6 | Message button beside Call on Google Maps | Low-Medium | Check your linked messaging channel and who answers it |
@@ -17,6 +19,20 @@
 Reverse chronological. Every entry carries a date, a source, and a label saying how well established it is.
 
 <div class="callout"><strong>How to read the labels.</strong> <strong>Confirmed</strong> — Google announced or stated it. <strong>Observed</strong> — the SEO community documented it and Google has not commented. <strong>Independent testing</strong> — a third party published its own methodology and results. Nothing enters this log without a date and a named source.</div>
+
+### December 9, 2026 — Google's December spam update completes
+
+**Confirmed.** The [Google Search Status Dashboard](https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z) records the December 2026 spam update as starting December 8 and completing December 9, Pacific time. Google says it applied globally and to all languages. The notice identifies Search ranking; it does not say the update specifically targeted local businesses or changed Google Maps rankings. Read our [local-site analysis and measurement checklist](/resources/news/google-december-2026-spam-update-local-seo).
+
+- **What to check:** Compare Search Console clicks and impressions for local service and city pages across the rollout dates. Check Business Profile performance separately rather than treating a Maps change as proof of an organic ranking effect.
+- **Source:** [Google Search Status Dashboard](https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z); [Search Engine Land](https://searchengineland.com/google-december-2026-spam-update-done-rolling-out-504031).
+
+### December 3, 2026 — Google adds Messenger chat and booking-partner controls
+
+**Confirmed.** Google's [December Small Business Bulletin](https://support.google.com/business/thread/480040343/google-small-business-bulletin-%E2%9C%A8-2026-profile-updates-you-might-have-missed) says businesses can add Facebook Messenger as a direct Business Profile chat option and manage or opt out of appointment and dining-reservation booking partners from the profile dashboard. Google notes that chat availability varies by region and profile. Read our guides to [Messenger on Business Profiles](/resources/news/google-business-profile-facebook-messenger-chat) and [booking-partner controls](/resources/news/google-business-profile-booking-partner-controls).
+
+- **What to check:** Verify that the Messenger destination is correct and monitored. Review active booking partners and test each customer-facing booking link.
+- **Source:** [Google Business Profile Community, December 3, 2026](https://support.google.com/business/thread/480040343/google-small-business-bulletin-%E2%9C%A8-2026-profile-updates-you-might-have-missed).
 
 ### November 9, 2026 — Book Online buttons appear on some profiles without owner setup
 
