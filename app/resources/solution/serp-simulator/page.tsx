@@ -6,41 +6,40 @@ import { SITE, founderRef, organizationRef, websiteRef } from "@/lib/site-schema
 import SerpSimulatorClient from "@/app/tools/serp-simulator/SerpSimulatorClient";
 
 const PAGE_URL = `${SITE}/resources/solution/serp-simulator`;
-const TITLE = "Free SERP Simulator & Google Snippet Generator";
+const TITLE = "Free SERP Simulator: Title & Meta Preview | SearchPrex";
 const DESCRIPTION =
-  "Free SERP simulator: preview your title and meta description as Google shows them on desktop and mobile, with pixel-width checks and keyword bolding.";
-const LAST_REVIEWED = "2026-11-12";
+  "Preview page titles, meta descriptions and URLs on desktop and mobile. Check pixel width and likely truncation with this free SERP simulator.";
+const LAST_REVIEWED = "2026-12-14";
 
 const link = "underline underline-offset-2 hover:text-neutral-950 font-medium";
 
 const DOCS = {
   titles: "https://developers.google.com/search/docs/appearance/title-link",
   snippets: "https://developers.google.com/search/docs/appearance/snippet",
-  faqChange: "https://developers.google.com/search/blog/2023/08/howto-faq-changes",
-  faqDoc: "https://developers.google.com/search/docs/appearance/structured-data/faqpage",
-  reviews: "https://developers.google.com/search/blog/2019/09/making-review-rich-results-more-helpful",
+  reviews: "https://developers.google.com/search/docs/appearance/structured-data/review-snippet",
+  faq: "https://developers.google.com/search/blog/2023/08/howto-faq-changes",
 };
 
 const FAQS = [
   {
     q: "What is a SERP simulator?",
-    a: "A SERP simulator shows how a page's title tag, meta description and URL are likely to look in Google's search results before you publish them. This one measures each line in pixels, shows where Google would cut it on desktop and mobile, and bolds your keyword the way Google bolds the words someone searched for.",
+    a: "A SERP simulator gives you an estimate of how a page title, meta description and URL may appear in search results. This tool previews desktop and mobile layouts, estimates text width in pixels, marks likely truncation and highlights a query term. It is a visual guide, not a live Google result.",
   },
   {
     q: "How long can a title tag be in Google?",
-    a: "Google has no character limit; it cuts titles by width. On desktop, titles wider than roughly 600 pixels are usually cut with \"...\", which is about 50 to 60 characters depending on the letters. Put the words that matter first so a cut costs you nothing.",
+    a: "Google has no fixed character limit for title links. Display width varies by device and query, and Google may rewrite a title. Use the simulator's pixel estimate as a guide, write a concise title that describes the page, and put its main topic early.",
   },
   {
     q: "How long should a meta description be?",
-    a: "Google shows about two lines on desktop, which works out to around 990 pixels or roughly 150 to 160 characters. Longer descriptions are cut. Google can also ignore your description and show text from the page when that matches the search better.",
+    a: "There is no fixed character limit for a meta description in Google Search. Snippets are shortened as needed for the device and query, and Google may use relevant page text instead of your description. Keep it specific, useful and aligned with the page.",
   },
   {
     q: "Why does Google show a different title from mine?",
-    a: "Google writes its own title link when it thinks the title tag does not describe the page well: titles that are empty, stuffed with keywords, the same across many pages, or out of date. It may use the page's main heading, other prominent text or links pointing to the page instead.",
+    a: "Google can build a title link from the page title, prominent headings, other page text and links pointing to the page. It may choose different text when those sources are unclear, outdated, repetitive or do not describe the page well.",
   },
   {
     q: "Can I get review stars or FAQ dropdowns in my result?",
-    a: "Review stars, only in some cases: they appear for certain page types, such as products, recipes and software, and not for reviews a business publishes about itself. FAQ dropdowns, no: Google stopped showing FAQ rich results in Search on 7 May 2026. FAQPage markup can stay on your pages, but it no longer earns a rich result.",
+    a: "This simulator can show a visual example, but it cannot determine whether a page qualifies for a rich result. Google limits review snippets to eligible structured data and does not show self-serving review snippets for LocalBusiness or Organization pages. FAQ rich results are generally limited to well-known, authoritative government and health sites, so most sites should not expect an FAQ dropdown.",
   },
   {
     q: "Is anything I type stored or sent anywhere?",
@@ -53,7 +52,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: `${TITLE} | SearchPrex`,
+    title: TITLE,
     description: DESCRIPTION,
     url: PAGE_URL,
     siteName: "SearchPrex",
@@ -71,12 +70,25 @@ export default function SerpSimulatorSolutionPage() {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebApplication",
+        "@id": `${PAGE_URL}#app`,
+        name: "SearchPrex SERP Simulator",
+        url: PAGE_URL,
+        description: DESCRIPTION,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Any (runs in the browser)",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        creator: organizationRef,
+      },
+      {
         "@type": "WebPage",
         "@id": `${PAGE_URL}#webpage`,
         url: PAGE_URL,
         name: TITLE,
         isPartOf: websiteRef,
         author: founderRef,
+        mainEntity: { "@id": `${PAGE_URL}#app` },
         dateModified: LAST_REVIEWED,
       },
       {
@@ -109,11 +121,11 @@ export default function SerpSimulatorSolutionPage() {
           pillText="Free SEO Snippet Tool"
           title={
             <>
-              Google SERP simulator &amp; <Accent color="teal">pixel-width preview</Accent>
+              Free SERP simulator &amp; <Accent color="teal">Google snippet preview</Accent>
             </>
           }
-          subtitle="See how your title tag and meta description look in Google on desktop and mobile, measured in pixels before you publish."
-          date="Updated November 2026 • Real-time Pixel Width Engine"
+          subtitle="Preview a page title, meta description and URL on desktop or mobile. Check likely truncation and pixel width before you publish."
+          date="Updated December 2026 • Free browser-based preview"
         />
 
         <div className="mx-auto max-w-6xl px-4 pb-6 sm:px-6">
@@ -133,18 +145,56 @@ export default function SerpSimulatorSolutionPage() {
         </section>
 
         <Section width="reading">
-          <SectionHeading eyebrow="Why pixels" title="Google cuts titles by width, not by characters" />
+          <SectionHeading eyebrow="How the preview works" title="Estimate snippet width instead of relying on character counts" />
           <div className="space-y-4 text-base leading-relaxed text-[#374151]">
             <p>
               A character count is only a guess. Letters take different amounts of space: a title full of W and M runs out of
               room far sooner than one full of i and l, so two 55-character titles can end in very different places. That is
-              why this simulator measures each line in pixels, in the font Google uses for results, and cuts it at a word
-              boundary the way Google does.
+              why this simulator estimates rendered width in pixels and marks a possible cut. Its preview uses a common web
+              font and simplified result layout; it does not reproduce Google&apos;s live page or guarantee where Google will
+              truncate a result.
             </p>
             <p>
-              The limits it uses — about 600 pixels for a desktop title and about 990 pixels for a desktop description — are
-              approximations. Google does not publish them and adjusts its layout from time to time. Treat a line that is close
-              to the limit as at risk, and keep your most important words at the start.
+              Google publishes no fixed pixel or character limits for title links or snippets. The tool&apos;s width thresholds
+              are practical estimates that can vary from what a searcher sees. Keep the main topic and useful detail near the
+              beginning, then review the actual page on mobile and desktop.
+            </p>
+          </div>
+        </Section>
+
+        <Section tone="surface" width="reading">
+          <SectionHeading eyebrow="Use the tool" title="Preview a search snippet in three steps" />
+          <ol className="grid gap-4 sm:grid-cols-3">
+            {[
+              ["Add the page details", "Enter the title tag, meta description, page URL and the query phrase you want to preview."],
+              ["Compare desktop and mobile", "Switch device views and check the title, description, URL path and highlighted query words."],
+              ["Edit, then copy", "Put the page's clearest value early. Copy the title and description tags when the draft reads well."],
+            ].map(([heading, body], index) => (
+              <li key={heading} className="rounded-2xl border border-slate-200 bg-white p-5">
+                <p className="text-xs font-bold uppercase tracking-wider text-emerald-800">Step {index + 1}</p>
+                <h3 className="mt-2 font-bold text-neutral-950">{heading}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-700">{body}</p>
+              </li>
+            ))}
+          </ol>
+        </Section>
+
+        <Section width="reading">
+          <SectionHeading eyebrow="What the preview includes" title="A practical title tag and meta description check" />
+          <div className="space-y-4 text-base leading-relaxed text-[#374151]">
+            <p>
+              Use the SERP snippet preview to compare title and description width, switch between desktop and mobile layouts,
+              review how the page URL is displayed, and see a query phrase highlighted in the description. You can copy the
+              drafted HTML tags or share a link that carries the current inputs in its URL.
+            </p>
+            <p>
+              This is an editing aid rather than a live SERP checker: it does not fetch Google results, measure rankings, or
+              verify whether a page earns a rich result. Google builds title links and snippets automatically and may show
+              different text for different searches. Read{" "}
+              <a href={DOCS.titles} className={link} rel="noopener" target="_blank">Google&apos;s guidance on title links</a>
+              {" "}and its{" "}
+              <a href={DOCS.snippets} className={link} rel="noopener" target="_blank">snippet guidance</a>
+              {" "}before treating a preview as a prediction.
             </p>
           </div>
         </Section>
@@ -166,6 +216,44 @@ export default function SerpSimulatorSolutionPage() {
               </a>{" "}
               says it uses the meta description when that describes the page better than text taken from the page itself.
             </p>
+            <p>
+              The stars option in this simulator is only a visual mockup. Google&apos;s{" "}
+              <a href={DOCS.reviews} className={link} rel="noopener" target="_blank">review snippet guidelines</a>
+              {" "}restrict eligibility, and a business generally cannot use its own site to mark up reviews about itself for star
+              results. Google also says FAQ rich results are limited to well-known, authoritative government and health sites;
+              see its{" "}
+              <a href={DOCS.faq} className={link} rel="noopener" target="_blank">FAQ rich result guidance</a>.
+            </p>
+          </div>
+        </Section>
+
+        <Section tone="surface" width="reading">
+          <SectionHeading eyebrow="Related SEO tools" title="Take the next step after your snippet draft" />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <article className="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 className="font-bold text-neutral-950">
+                <Link href="/resources/solution/serp-checker" className={link}>Check live search results by keyword and country</Link>
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-700">Compare the returned ranking pages and search features for a query. This is a separate tool from the snippet preview.</p>
+            </article>
+            <article className="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 className="font-bold text-neutral-950">
+                <Link href="/tools/keyword-research" className={link}>Choose a target query with keyword research</Link>
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-700">Map a search phrase to the right page and intent before writing its title and description.</p>
+            </article>
+            <article className="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 className="font-bold text-neutral-950">
+                <Link href="/resources/solution/schema-generator" className={link}>Draft structured data with the schema generator</Link>
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-700">Review structured data separately; valid markup does not guarantee a rich result in Google.</p>
+            </article>
+            <article className="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 className="font-bold text-neutral-950">
+                <Link href="/resources/technical-seo-checklist" className={link}>Review technical SEO before publishing</Link>
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-700">Check whether the page can be crawled, indexed and understood after updating its search snippet.</p>
+            </article>
           </div>
         </Section>
 

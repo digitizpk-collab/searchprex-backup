@@ -190,7 +190,7 @@ const RELATED_TOOLS = [
   {
     label: "SERP Simulator",
     desc: "Preview Google title and snippet pixel widths on desktop & mobile",
-    href: "/tools/serp-simulator",
+    href: "/resources/solution/serp-simulator",
     icon: "🔍",
   },
   {

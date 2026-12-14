@@ -52,16 +52,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return getPageSEO("/tools", baseMetadata);
 }
  
-// Only URLs that actually resolve belong here. This list previously advertised
-// /tools/serp-simulator, /tools/meta-tag-analyzer, /tools/robots-txt-tester and
-// /tools/keyword-difficulty — all four return 404. Structured data pointing at
-// missing pages is a Search Console error, and it was the main way Google was
-// discovering this section, so the bad entries cost real crawl budget.
-// Re-add each one on the day its page ships.
+// Only canonical URLs that resolve belong here. The legacy /tools/serp-simulator
+// route redirects to its canonical resource page; deprecated tool routes stay out.
 const toolSchemaList = [
   { name: "llms.txt & AI Crawler Generator", url: `${SITE}/resources/solution/llms-txt-generator`, desc: "Draft an optional Markdown overview and selected crawler-specific robots.txt disallow rules." },
   { name: "Schema Markup Generator", url: `${SITE}/tools/schema-generator`, desc: "Generate JSON-LD schema for Local Business, Law Firm, Product, FAQ, Article & Review." },
-  { name: "SERP Simulator", url: `${SITE}/tools/serp-simulator`, desc: "Preview a title and meta description as Google shows them on desktop and mobile, measured in pixels." },
+  { name: "SERP Simulator", url: `${SITE}/resources/solution/serp-simulator`, desc: "Preview page titles, meta descriptions and URLs on desktop and mobile; estimate pixel width and likely truncation." },
   { name: "SERP Checker", url: `${SITE}/tools/serp-checker`, desc: "Check your Google ranking position for any keyword and country, and see who outranks you." },
   { name: "AI Keyword Research", url: `${SITE}/tools/keyword-research`, desc: "Get keywords grouped by theme, the intent behind each, and the page to build for it." },
 ];

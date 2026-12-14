@@ -83,7 +83,7 @@ const tools = [
     desc: "Preview your title and meta description as Google shows them on desktop and mobile, measured in pixels, with the cut marked.",
     tags: ["SERP Preview", "Pixel Width", "Meta Tags"],
     status: "live",
-    href: "/tools/serp-simulator",
+    href: "/resources/solution/serp-simulator",
     stats: "Desktop + Mobile",
   },
   {

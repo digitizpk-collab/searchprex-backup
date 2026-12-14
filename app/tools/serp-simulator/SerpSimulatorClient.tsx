@@ -23,7 +23,7 @@ const LIMITS = {
 const EXAMPLE = {
   title: "Free SERP Simulator & Google Snippet Generator | SearchPrex",
   desc: "Free SERP simulator: preview your title and meta description as Google shows them on desktop and mobile, with pixel-width checks and keyword bolding.",
-  url: "https://www.searchprex.com/tools/serp-simulator",
+  url: "https://www.searchprex.com/resources/solution/serp-simulator",
   siteName: "SearchPrex",
   keyword: "serp simulator",
 };

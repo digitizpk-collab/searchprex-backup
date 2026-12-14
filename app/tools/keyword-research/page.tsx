@@ -171,7 +171,7 @@ export default function Page() {
               personal injury SEO
             </Link>
             , and check titles with the{" "}
-            <Link href="/tools/serp-simulator" className={link}>
+            <Link href="/resources/solution/serp-simulator" className={link}>
               SERP simulator
             </Link>
             .
