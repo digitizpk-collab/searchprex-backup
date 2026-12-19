@@ -15,6 +15,7 @@
 | Nov 6 | Gemini Business Profile tools reaching Workspace accounts | Low | Optional: ask your Workspace admin to enable Gemini |
 | Nov 6 | Message button beside Call on Google Maps | Low-Medium | Check your linked messaging channel and who answers it |
 | Nov 6 | Google help document on managing offers | Low | Check your profile for offers you did not create |
+| Oct 29 | AI-powered messaging pilot requires business confirmation & EIN | Low-Medium | Check Messages panel for pilot invite; verify Privacy/Terms links |
 | Oct 8 | Spam update concluded | Medium | Check Search Console for manual actions |
 | Oct 7 | WhatsApp button in local search panels (observed) | Low-Medium | Verify GBP WhatsApp number and response times |
 | Sep 30 | Maps asks sign-in to read all reviews (observed, unconfirmed) | Low-Medium | Monitor review visibility; don't change review strategy yet |
@@ -34,7 +35,7 @@ Reverse chronological. Every entry carries a date, a source, and a label saying 
 - **What changed:** Broad global core update across all languages; completed roughly 16 days after rollout began on December 2.
 - **Who's affected:** All site types, including local business service and location pages competing on nuanced or personalized queries.
 - **What to do:** Avoid knee-jerk edits during holiday seasonality. Wait until post-rollout data stabilizes in Search Console, separate map pack from organic reports, and use `#December2026CoreUpdate` if submitting feedback.
-- **Source:** [Google Search Status Dashboard](https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X).
+- **Source:** [Google Search Status Dashboard](https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X). Full coverage: [December 2026 core update & January 2027 freshness update](/resources/news/google-december-2026-core-update-january-2027-local-seo).
 
 ### December 18, 2026 — Google releases the Business Profile Reviews API (`v1alpha`)
 
@@ -43,7 +44,7 @@ Reverse chronological. Every entry carries a date, a source, and a label saying 
 - **What changed:** Introduces `locations.searchReviews` across multiple locations and a dedicated `locations.getReviewSummary` endpoint (average rating and review count), alongside list, get, and reply methods.
 - **Who's affected:** Local SEO software providers, multi-location brands, and agencies building custom review monitoring workflows.
 - **What to do:** No action is required for single-location owners. Developers should review the `v1alpha` docs before migrating off legacy endpoints, as alpha specs may change.
-- **Source:** [Google Business Profile APIs](https://developers.google.com/my-business/content/reviews-api) and [Search Engine Roundtable](https://www.seroundtable.com/google-business-profiles-reviews-api-v1alpha-42790.html).
+- **Source:** [Google Business Profile APIs](https://developers.google.com/my-business/content/reviews-api) and [Search Engine Roundtable](https://www.seroundtable.com/google-business-profiles-reviews-api-v1alpha-42790.html). Full coverage: [Google Business Profile Reviews API (v1alpha) guide](/resources/news/google-business-profile-reviews-api-v1alpha).
 
 ### December 18, 2026 — Business logos appear beside Order Online links
 
@@ -139,6 +140,15 @@ Reverse chronological. Every entry carries a date, a source, and a label saying 
 - **Who's affected:** Businesses in the regions and languages where offers are available. Google says the feature is "available only in select regions and languages".
 - **What to do:** Check your profile for offers you did not create. To remove one, contact Business Profile Support, who can connect you with the provider. The provider then has 5 business days, and you can file a violation report if it does not act.
 - **Source:** [Google Business Profile Help](https://support.google.com/business/answer/18888417?hl=en), reported by [Search Engine Roundtable](https://www.seroundtable.com/google-business-profiles-manage-offers-42471.html).
+
+### October 29, 2026 — Google opens invite-only AI-powered messaging pilot for Business Profiles
+
+**Confirmed.** Google's [community activation guide](https://support.google.com/business/community-guide/476183887/how-to-activate-ai-powered-messaging-on-your-google-business-profile?hl=en) and [Search Engine Roundtable coverage](https://www.seroundtable.com/google-business-profiles-ai-powered-messaging-42419.html) (dated October 29) describe an invite-only AI messaging pilot using RCS on supported networks. Select categories and regions receive an email or Business Profile Messages prompt to activate an AI agent that handles routine questions and routes complex conversations to staff.
+
+- **What changed:** Activation requires separate business confirmation — legal name, address, active phone/email, Privacy Policy and Terms of Service links, and a Federal EIN (or equivalent ID). Owners can take over any chat manually and resume the AI agent afterward.
+- **Who's affected:** Invited businesses in eligible categories and regions (including the US, UK, France, and Germany).
+- **What to do:** Keep profile hours, services, and website FAQ pages accurate if you enroll, because the agent draws answers from verified profile and website information.
+- **Source:** [Google Business Profile Community Guide](https://support.google.com/business/community-guide/476183887/how-to-activate-ai-powered-messaging-on-your-google-business-profile?hl=en) and [Search Engine Roundtable](https://www.seroundtable.com/google-business-profiles-ai-powered-messaging-42419.html).
 
 ### October 8, 2026 — The September 2026 spam update has concluded
 
@@ -308,6 +318,8 @@ The short version is below. For the full diagnosis — suspensions, edits, revie
 - <a href="https://www.seroundtable.com/google-maps-messaging-android-ios-42472.html" target="_blank" rel="noopener noreferrer">Google Expands Business Messaging To Google Maps On iOS &amp; Android — Search Engine Roundtable</a>
 - <a href="https://support.google.com/business/answer/18888417?hl=en" target="_blank" rel="noopener noreferrer">Manage offers on your Business Profile — Google Business Profile Help</a>
 - <a href="https://www.seroundtable.com/google-business-profiles-manage-offers-42471.html" target="_blank" rel="noopener noreferrer">Google Business Profiles Manage Offers Help Document — Search Engine Roundtable</a>
+- <a href="https://www.seroundtable.com/google-business-profiles-ai-powered-messaging-42419.html" target="_blank" rel="noopener noreferrer">Google Business Profiles AI-Powered Messaging — Search Engine Roundtable, October 29, 2026</a>
+- <a href="https://support.google.com/business/community-guide/476183887/how-to-activate-ai-powered-messaging-on-your-google-business-profile?hl=en" target="_blank" rel="noopener noreferrer">How to Activate AI-Powered Messaging on Your Google Business Profile — Google Business Profile Community</a>
 - <a href="https://status.search.google.com/incidents/XhUDXP7A67iHCD2kmbVu" target="_blank" rel="noopener noreferrer">September 2026 spam update — Google Search Status Dashboard, October 8, 2026</a>
 - <a href="https://www.seroundtable.com/google-local-panel-whatsapp-button-42230.html" target="_blank" rel="noopener noreferrer">Google Local Panel Gains WhatsApp Button — Search Engine Roundtable, October 7, 2026</a>
 - <a href="https://www.seroundtable.com/google-maps-account-reviews-42186.html" target="_blank" rel="noopener noreferrer">Google Maps Now Requires Sign In To Read All Reviews & More — Search Engine Roundtable, September 30, 2026</a>

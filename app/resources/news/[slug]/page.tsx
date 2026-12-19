@@ -557,6 +557,8 @@ export default async function NewsSpokePage({ params }: { params: Promise<{ slug
                 "https://www.seroundtable.com/google-posts-higher-42319.html",
                 "https://support.google.com/business/answer/3480441?hl=en",
                 "https://support.google.com/business/answer/3039617?hl=en-en",
+                "https://www.seroundtable.com/google-business-profiles-ai-powered-messaging-42419.html",
+                "https://support.google.com/business/community-guide/476183887/how-to-activate-ai-powered-messaging-on-your-google-business-profile?hl=en",
                 "https://status.search.google.com/incidents/XhUDXP7A67iHCD2kmbVu",
                 "https://www.seroundtable.com/google-maps-account-reviews-42186.html",
                 "https://www.seroundtable.com/google-business-profiles-4-days-42139.html",

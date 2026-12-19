@@ -36,6 +36,142 @@ export interface StaticNewsSpoke {
 
 export const staticNewsSpokes: StaticNewsSpoke[] = [
   {
+    slug: "google-december-2026-core-update-january-2027-local-seo",
+    category: "SEO News — Local",
+    subcategory: "Google Search & Local SEO",
+    title: "December 2026 Core Update Finishes as Google Pre-Announces January 2027 Freshness Update",
+    metaTitle: "Dec 2026 Core Update Done & Jan 2027 Update: Local SEO",
+    metaDescription: "Google finished its Dec 2026 core update on Dec 18 and pre-announced the Jan 2027 core update focused on freshness. Here is what local sites should check.",
+    excerpt: "Google completed the December 2026 core update on December 18—days after pre-announcing a January 2027 core update focused on freshness for longer, more complex questions. Here is a practical checklist for local businesses.",
+    readTime: "6-minute read",
+    date: "2026-12-19",
+    dateModified: "2026-12-19T05:00:00.000Z",
+    author: {
+      name: "Mubashar Sharif",
+      role: "Founder & SEO Strategist",
+      bio: "Founder & SEO Strategist at SearchPrex, covering Google Search, local SEO and practical organic growth.",
+      linkedIn: "https://www.linkedin.com/in/mubashar-sharif-senior-seo-analyst/"
+    },
+    featured: true,
+    heroImage: "/images/about/founder-hands-on-strategy-desk.webp",
+    tags: ["Google core update", "December 2026 core update", "January 2027 core update", "Local SEO"],
+    stat: null,
+    toc: [],
+    content: `## Key takeaways
+
+- Google closed the **December 2026 broad core update** on the Search Status Dashboard on **December 18, 2026**, after starting the rollout on **December 2** (pre-announced November 24).
+- On **December 16**, two days before closing December's rollout, Google pre-announced the **January 2027 core update**, emphasizing **freshness**—especially for longer, more complex questions.
+- Three overlapping confirmed updates landed inside six weeks (November 10–24 core, December 8–9 spam, December 2–18 core). Separate Google Business Profile metrics from organic Search Console data before making site changes.
+
+## Confirmed late-2026 and January 2027 timeline
+
+Every date below comes directly from Google's Search Status Dashboard:
+
+| Update | Start | End | Stated focus |
+|---|---|---|---|
+| November 2026 core update | Nov 10, 2026 | Nov 24, 2026 | Broad core ranking improvements (global, all languages) |
+| December 2026 spam update | Dec 8, 2026 | Dec 9, 2026 | Global spam update (fifth confirmed spam update of 2026) |
+| December 2026 core update | Dec 2, 2026 | Dec 18, 2026 | Better understanding longer, more complex questions & personalized results |
+| January 2027 core update | Scheduled Jan 2027 | Pre-announced Dec 16, 2026 | Freshness, particularly for longer, more complex questions |
+
+Google also activated \`#December2026CoreUpdate\` for Search Console feedback submissions.
+
+## What this means for local businesses
+
+Neither core update announcement identifies a local-only or Google Maps ranking update. However, local service businesses compete on both **organic location/service pages** and **personalized local results**, which are directly affected by broad core reassessments.
+
+1. **Do not react during holiday seasonality.** Wait for post-rollout performance to settle past late December before attributing swings to one update.
+2. **Isolate organic from Map Pack.** Compare Search Console clicks and impressions for service and city pages separately from Business Profile calls, website clicks, and directions.
+3. **Check December 8–9 separately.** If a steep drop occurred specifically around December 8–9, review your pages against Google's [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) for doorway city templates or scaled thin content—see our [December 2026 spam update local checklist](/resources/news/google-december-2026-spam-update-local-seo).
+4. **Prepare for January's freshness focus.** Refresh key service and city pages with current dates, clear answers to multi-part buyer questions, accurate pricing/process details, and verified local proof instead of rewriting URLs or churning empty timestamps.
+
+For the full chronological tracker, visit our [Local SEO News & Updates hub](/resources/news/local-seo-updates).
+
+## Sources
+
+- [December 2026 core update](https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X) — Google Search Status Dashboard, December 18, 2026.
+- [January 2027 core update](https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp) — Google Search Status Dashboard, December 16, 2026.
+- [December 2026 spam update](https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z) — Google Search Status Dashboard, December 9, 2026.
+- [November 2026 core update](https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc) — Google Search Status Dashboard, November 24, 2026.
+
+---
+### About the Author
+**[Mubashar Sharif](https://www.linkedin.com/in/mubashar-sharif-senior-seo-analyst/)** is the founder of SearchPrex and writes about local search, Google Search updates, and practical SEO implementation.`,
+    canonicalUrl: "https://www.searchprex.com/resources/news/google-december-2026-core-update-january-2027-local-seo",
+    schemaType: "NewsArticle",
+    ogTitle: "Dec 2026 Core Update Done & Jan 2027 Update: Local SEO",
+    ogDescription: "Google finished its Dec 2026 core update on Dec 18 and pre-announced the Jan 2027 freshness update. Verified timeline and local SEO checklist.",
+    twitterTitle: "Dec 2026 Core Update Done & Jan 2027 Freshness Update",
+    twitterDescription: "Confirmed dates from Google's Search Status Dashboard and practical steps for local businesses before January."
+  },
+  {
+    slug: "google-business-profile-reviews-api-v1alpha",
+    category: "SEO News — Local",
+    subcategory: "Google Business Profile",
+    title: "Google Launches Standalone Business Profile Reviews API (v1alpha): What Changed",
+    metaTitle: "Google Business Profile Reviews API (v1alpha) Guide",
+    metaDescription: "Google launched a standalone Business Profile Reviews API (v1alpha) with getReviewSummary and searchReviews. See what changed for local SEO teams.",
+    excerpt: "Google introduced an early-access v1alpha Business Profile Reviews API separate from legacy v4.9 methods, adding cross-location review search and a dedicated review summary endpoint.",
+    readTime: "5-minute read",
+    date: "2026-12-19",
+    dateModified: "2026-12-19T05:00:00.000Z",
+    author: {
+      name: "Mubashar Sharif",
+      role: "Founder & SEO Strategist",
+      bio: "Founder & SEO Strategist at SearchPrex, covering Google Search, local SEO and practical organic growth.",
+      linkedIn: "https://www.linkedin.com/in/mubashar-sharif-senior-seo-analyst/"
+    },
+    featured: true,
+    heroImage: "/images/local/google-business-profile-local-intent.webp",
+    tags: ["Google Business Profile", "Reviews API", "Local SEO", "Google Maps"],
+    stat: null,
+    toc: [],
+    content: `## Key takeaways
+
+- Google released an early-access **\`v1alpha\` Business Profile Reviews API** under \`businessprofilereviews.googleapis.com\`, reported by Search Engine Roundtable on **December 18, 2026**.
+- Reviews are now separated into a standalone service instead of living solely inside the legacy \`v4.9\` Google My Business API.
+- New methods include **\`locations.searchReviews\`** across multiple locations and **\`locations.getReviewSummary\`** (average rating and review count without listing every review).
+- Single-location business owners do not need to take action—this release affects agencies, software vendors, and multi-location engineering teams.
+
+## What changed in \`v1alpha\`
+
+According to Google's [Reviews API documentation](https://developers.google.com/my-business/content/reviews-api), the standalone service uses the existing \`https://www.googleapis.com/auth/business.manage\` OAuth scope and identifies resources directly by location (\`locations/{locationId}/...\`) rather than requiring an account ID in primary paths.
+
+Key endpoints documented for \`v1alpha\`:
+
+- \`locations.reviews.list\` — Return paginated reviews for a verified location.
+- \`locations.reviews.get\` — Fetch a single review record.
+- \`locations.searchReviews\` — Search paginated reviews across multiple locations linked to an account.
+- \`locations.getReviewSummary\` — Retrieve aggregate \`averageRating\` and \`reviewCount\` directly.
+- \`locations.reviews.updateReply\` / \`deleteReply\` — Create, update, or remove owner responses.
+
+## Unverified location behavior and caveats
+
+Google documents strict handling for unverified locations: \`list\` returns an empty list (\`totalSize: 0\`), \`getReviewSummary\` returns \`0\` for both average rating and count, \`get\` and \`updateReply\` return \`NOT_FOUND\`, and \`deleteReply\` returns \`FAILED_PRECONDITION\`.
+
+Because this API is released under \`v1alpha\`, schemas and behavior remain subject to change before general availability. Google still requires an approved Google Cloud project with \`businessprofilereviews.googleapis.com\` enabled.
+
+## Practical takeaway for local SEO teams
+
+- **Agencies & tool builders:** Review the \`v1alpha\` contract and test \`getReviewSummary\` and \`searchReviews\` in a staging integration rather than immediately replacing stable \`v4.9\` production pipelines.
+- **Business owners:** No ranking change is announced. Continue earning steady, genuine reviews and replying promptly—or review our [Google Business Profile checklist](/resources/google-business-profile-checklist) and [Local SEO News & Updates hub](/resources/news/local-seo-updates).
+
+## Sources
+
+- [Work with review data (Business Profile Reviews API v1alpha)](https://developers.google.com/my-business/content/reviews-api) — Google Business Profile APIs.
+- [New Google Business Profiles Reviews API (v1alpha)](https://www.seroundtable.com/google-business-profiles-reviews-api-v1alpha-42790.html) — Search Engine Roundtable, December 18, 2026.
+
+---
+### About the Author
+**[Mubashar Sharif](https://www.linkedin.com/in/mubashar-sharif-senior-seo-analyst/)** is the founder of SearchPrex and writes about local search, Google Search updates, and practical SEO implementation.`,
+    canonicalUrl: "https://www.searchprex.com/resources/news/google-business-profile-reviews-api-v1alpha",
+    schemaType: "NewsArticle",
+    ogTitle: "Google Business Profile Reviews API (v1alpha) Guide",
+    ogDescription: "Google launched a standalone Business Profile Reviews API (v1alpha) with getReviewSummary and searchReviews. What changed for local SEO teams.",
+    twitterTitle: "Google Launches Business Profile Reviews API (v1alpha)",
+    twitterDescription: "New standalone service adds getReviewSummary and multi-location searchReviews—what local SEO teams and developers should know."
+  },
+  {
     slug: "google-december-2026-spam-update-local-seo",
     category: "SEO News — Local",
     subcategory: "Google Search & Local SEO",

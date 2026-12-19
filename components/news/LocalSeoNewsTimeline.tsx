@@ -216,6 +216,19 @@ export const localSeoNewsUpdates: LocalSeoNewsUpdate[] = [
     brief: "Google published a help document on managing offers",
   },
   {
+    date: "October 29, 2026",
+    status: "Confirmed",
+    title: "Google opens invite-only AI-powered messaging pilot for Business Profiles",
+    summary:
+      "Google's community activation guide and Search Engine Roundtable describe an invite-only AI messaging pilot over RCS for select categories and regions. Activation requires separate business confirmation including Privacy Policy/Terms links and a Federal EIN or equivalent ID. Owners can take over chats manually at any time.",
+    href: "https://www.seroundtable.com/google-business-profiles-ai-powered-messaging-42419.html",
+    source: "Search Engine Roundtable",
+    topics: ["Google Business Profile", "AI search"],
+    image: "/images/local/google-business-profile-local-intent.webp",
+    imageAlt: "A customer checking a local business listing on a phone outside a neighborhood storefront",
+    brief: "Google opened an invite-only AI-powered messaging pilot for Business Profiles",
+  },
+  {
     date: "October 23, 2026",
     status: "Reported test",
     title: "Google is testing expanded Business Profile performance reports",
